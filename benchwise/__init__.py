@@ -8,10 +8,11 @@ Only constants here, so that every package can import the identity without pulli
 
 import os as _os
 
-__version__ = "1.6.2"
+__version__ = "1.6.3"
 NAME = "Benchwise"
 DOMAIN = "idlepose.com"
-APP_NAME = "%s@%s" % (NAME, DOMAIN)       # window title, message boxes, reports, command-line help
+APP_NAME = NAME                           # window title, message boxes, reports, command-line help
+CONTACT = "%s@%s" % (NAME, DOMAIN)        # contact address in the footer
 REPO = "ferhat37ozkan/Benchwise"          # GitHub repository whose releases the update check reads
 
 # The development switches were called RECOVERYTOOL_* before the rename; keep the old names working.

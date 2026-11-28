@@ -21,7 +21,7 @@ import customtkinter as ctk
 from benchwise.recovery import i18n
 from benchwise.recovery.i18n import t
 
-from . import APP_NAME, DOMAIN, NAME, __version__, art, elevate, settings, strings  # noqa: F401  (strings fills the table)
+from . import APP_NAME, CONTACT, NAME, __version__, art, elevate, settings, strings  # noqa: F401  (strings fills the table)
 from .registry import CATEGORIES, find_tool
 
 from .ui import ACCENT, BG, BORDER, CARD, CARD_HOVER, GOOD, MUTED, TEXT, WARN
@@ -254,10 +254,10 @@ class Shell(ctk.CTk):
         ctk.CTkFrame(foot, fg_color=BORDER, height=1, corner_radius=0).pack(side="top", fill="x")
         ctk.CTkLabel(foot, text="%s %s" % (NAME, __version__), font=("Segoe UI", 11), text_color=MUTED).pack(
             side="left", padx=22, pady=2)
-        mail = ctk.CTkLabel(foot, text=APP_NAME, font=("Segoe UI", 11, "underline"), text_color=ACCENT,
+        mail = ctk.CTkLabel(foot, text=CONTACT, font=("Segoe UI", 11, "underline"), text_color=ACCENT,
                             cursor="hand2")
         mail.pack(side="right", padx=(0, 22), pady=2)
-        mail.bind("<Button-1>", lambda e: os.startfile("mailto:" + APP_NAME))
+        mail.bind("<Button-1>", lambda e: os.startfile("mailto:" + CONTACT))
         ctk.CTkLabel(foot, text=t("bw_contact"), font=("Segoe UI", 11), text_color=MUTED).pack(side="right", padx=(0, 6))
 
     def check_update(self):

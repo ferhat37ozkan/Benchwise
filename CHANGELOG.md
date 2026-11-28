@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.3
 
 Added
 
@@ -14,8 +14,9 @@ Added
 
 Changed
 
-- Product name in the exe's version information is `Benchwise` (was `Benchwise@idlepose.com`), as code
-  signing requires.
+- Product name and description in the exe's version information are `Benchwise` (were `Benchwise@idlepose.com`),
+  as code signing requires. `APP_NAME` (window title, message boxes, reports, CLI help) is `Benchwise`;
+  the address is `CONTACT`, shown only in the footer.
 
 
 ## 1.6.2
