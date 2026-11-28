@@ -1,7 +1,7 @@
 """Colours and small building blocks shared by the Benchwise window and its tools.
 
-Two looks: "dark" (the original) and "light" (white cards on a pale blue-grey page, pastel icon
-tiles, pill buttons).  The choice is read from the settings once, when this module is first
+Two looks: "light" (the default: white cards on a pale blue-grey page, pastel icon tiles, pill
+buttons) and "dark" (the original).  The choice is read from the settings once, when this module is first
 imported, because every module takes its colours from here at import time; changing it in
 Settings restarts the program.  Every colour a tool uses must come from this module.
 """
@@ -14,9 +14,9 @@ import customtkinter as ctk
 def _theme():
     try:
         from . import settings
-        return "light" if settings.get("theme") == "light" else "dark"
+        return "dark" if settings.get("theme") == "dark" else "light"      # light unless dark was chosen
     except Exception:
-        return "dark"
+        return "light"
 
 
 THEME = _theme()
