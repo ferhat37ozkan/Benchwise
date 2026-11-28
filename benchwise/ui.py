@@ -70,8 +70,8 @@ TRAIL, HEAD, CHIP = _P["TRAIL"], _P["HEAD"], _P["CHIP"]
 LEVEL = {"good": GOOD, "warning": WARN, "bad": BAD, "unknown": MUTED, "info": ACCENT}
 RADIUS = 14 if LIGHT else 12            # cards
 BTN_RADIUS = 18 if LIGHT else 6         # light: pill buttons
-SWITCH = dict(fg_color="#c4cedb", button_color="#ffffff", button_hover_color="#f1f5fb", border_width=2,
-              border_color="#c4cedb") if LIGHT else {}
+# light look: a slate knob, so the switch stands out on a white bar (a white knob melts into it)
+SWITCH = dict(fg_color="#d5dde8", button_color="#475569", button_hover_color="#334155") if LIGHT else {}
 
 
 # neutral (secondary) buttons drawn by hand: grey blocks in the dark look, white outlined pills in the light one
@@ -84,9 +84,15 @@ SEGMENT = (dict(fg_color="#aab5c6", unselected_color="#aab5c6", unselected_hover
 
 
 def switch_ring(switch, on):
-    """Light look: the ring around a switch follows its track colour (grey off, green on)."""
-    if LIGHT:
-        switch.configure(border_color=GOOD if on else SWITCH["border_color"])
+    """Kept for callers; the slate knob needs no ring."""
+
+
+def pill_body(pill):
+    """The contents of a rounded status bar sit in an inner frame kept clear of the bar's
+    outline, so labels and switches do not paint over it (the bar would look cut into pieces)."""
+    body = ctk.CTkFrame(pill, fg_color="transparent")
+    body.pack(padx=9, pady=4) if LIGHT else body.pack(padx=4, pady=2)
+    return body
 
 
 def tint(color, amount=0.88, base="#ffffff"):

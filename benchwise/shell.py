@@ -584,7 +584,8 @@ class Shell(ctk.CTk):
         pill = ctk.CTkFrame(bar, fg_color=CARD, corner_radius=17 if ui.LIGHT else 8, border_width=1,
                             border_color=BORDER, height=34 if ui.LIGHT else 28)
         pill.pack(side="right", padx=(0, 8))
-        ctk.CTkLabel(pill, text="", image=self.shield(GOOD if self.admin else MUTED)).pack(side="left", padx=(10, 4))
+        pill = ui.pill_body(pill)
+        ctk.CTkLabel(pill, text="", image=self.shield(GOOD if self.admin else MUTED)).pack(side="left", padx=(3 if ui.LIGHT else 10, 4))
         name = ctk.CTkLabel(pill, text=t("am_name"), font=("Segoe UI Semibold", 12), text_color=TEXT, cursor="hand2")
         name.pack(side="left", padx=(0, 6))
         name.bind("<Button-1>", lambda e: messagebox.showinfo(t("am_name"), t("am_info")))
@@ -595,7 +596,7 @@ class Shell(ctk.CTk):
             **ui.SWITCH,
                                           variable=self.admin_var, progress_color=GOOD,
                                           command=lambda: self.admin_toggle(self.admin_var.get()))
-        self.admin_switch.pack(side="left", padx=(0, 6))
+        self.admin_switch.pack(side="left", padx=(0, 0 if ui.LIGHT else 6))
         self.admin_show()
 
     def admin_show(self):
@@ -654,8 +655,9 @@ class Shell(ctk.CTk):
         pill = ctk.CTkFrame(bar, fg_color=CARD, corner_radius=17 if ui.LIGHT else 8, border_width=1,
                             border_color=BORDER, height=34 if ui.LIGHT else 28)
         pill.pack(side="right", padx=(0, 8))
+        pill = ui.pill_body(pill)
         name = ctk.CTkLabel(pill, text=t("ps_name"), font=("Segoe UI Semibold", 12), text_color=TEXT, cursor="hand2")
-        name.pack(side="left", padx=(12, 6))
+        name.pack(side="left", padx=(4 if ui.LIGHT else 12, 6))
         name.bind("<Button-1>", lambda e: self.passage_info())
         self.passage_status = ctk.CTkLabel(pill, text="", font=("Segoe UI", 11), text_color=MUTED)
         self.passage_status.pack(side="left", padx=(0, 4))
@@ -664,7 +666,7 @@ class Shell(ctk.CTk):
             **ui.SWITCH,
                                             variable=self.passage_var, progress_color=GOOD,
                                             command=lambda: self.passage_toggle(self.passage_var.get()))
-        self.passage_switch.pack(side="left", padx=(0, 6))
+        self.passage_switch.pack(side="left", padx=(0, 0 if ui.LIGHT else 6))
         self.passage_show()
 
     def passage_show(self, text=None):
