@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.1
+
+Changed
+
+- Passage is described by what it does (opens what the internet provider blocks), not by one country:
+  README, the in-app explanation and the service description. Encrypted DNS works anywhere; the packet
+  engine's presets were tuned on providers in Türkiye.
+
+
 ## 1.7.0
 
 Changed
