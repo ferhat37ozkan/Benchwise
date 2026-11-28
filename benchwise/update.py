@@ -3,7 +3,7 @@
 One request to the public GitHub API (latest release of the repository), in the background,
 shortly after start.  Only a "Benchwise/<version>" user agent is sent; no data about the user or
 the computer.  Without network, or on any error, it simply says nothing.
-Set BENCHWISE_NO_UPDATE_CHECK=1 to switch it off.  For testing the notice against a real release,
+It can be switched off in Settings, or with BENCHWISE_NO_UPDATE_CHECK=1.  For testing the notice against a real release,
 BENCHWISE_TEST_VERSION=1.0.9 makes the check (and only the check) treat this program as that version.
 """
 
@@ -74,9 +74,16 @@ def note_lines(text):
     return rows
 
 
+def enabled():
+    """The user can turn the check off in Settings (``update_check``); the environment variable
+    turns it off regardless."""
+    from . import settings
+    return not os.environ.get("BENCHWISE_NO_UPDATE_CHECK") and settings.get("update_check", True) is not False
+
+
 def check(timeout=8):
     """The latest release when it is newer than this program, else None."""
-    if os.environ.get("BENCHWISE_NO_UPDATE_CHECK"):
+    if not enabled():
         return None
     req = urllib.request.Request(API, headers={"User-Agent": "Benchwise/%s" % __version__,
                                                "Accept": "application/vnd.github+json"})

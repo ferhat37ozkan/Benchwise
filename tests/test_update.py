@@ -40,7 +40,23 @@ def test_notes():
     assert update.notes_for("plain notes", "tr") == "plain notes"
 
 
+def test_switch():
+    """The Settings switch and the environment variable both stop the check before any request."""
+    import tempfile
+    os.environ["BENCHWISE_DATA"] = tempfile.mkdtemp()
+    os.environ.pop("BENCHWISE_NO_UPDATE_CHECK", None)
+    from benchwise import settings
+    assert update.enabled()                                   # on by default
+    settings.put("update_check", False)
+    assert not update.enabled() and update.check() is None    # returns before touching the network
+    settings.put("update_check", True)
+    os.environ["BENCHWISE_NO_UPDATE_CHECK"] = "1"
+    assert not update.enabled()
+    del os.environ["BENCHWISE_NO_UPDATE_CHECK"], os.environ["BENCHWISE_DATA"]
+
+
 if __name__ == "__main__":
     test_versions()
     test_notes()
+    test_switch()
     print("update tests passed")

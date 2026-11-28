@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+Added
+
+- **Settings** button in the top bar; first choice: check for a new version at start (`update_check`,
+  `update.enabled()`), on by default. Test in `tests/test_update.py`.
+- Footer bar with the version and the contact address (mailto); the `@idlepose.com` label next to the
+  name in the top bar is gone.
+- Network Diagnosis states its purpose: only the user's own connection and router, not for attacking anyone.
+- `CODE_SIGNING_POLICY.md` (signing chain, team roles, every network connection, intended use of the
+  network check), linked from the README.
+
+Changed
+
+- Product name in the exe's version information is `Benchwise` (was `Benchwise@idlepose.com`), as code
+  signing requires.
+
+
 ## 1.6.2
 
 Changed

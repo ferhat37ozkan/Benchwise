@@ -36,6 +36,12 @@ texts({
     "nx_scanning": ("Scanning {name}…", "{name} taranıyor…"),
     "nx_done": ("Scan finished · {n} adapters", "Tarama bitti · {n} kart"),
     "nx_hint": ("Click a card to see everything about that network.", "Ağın tüm ayrıntıları için bir karta tıklayın."),
+    "nx_purpose": ("This tool only looks at your own connection and your own router, so you can understand and "
+                   "check your network quickly. It does not examine any other device and is not meant for "
+                   "attacking anyone. Use it only on networks you own or are allowed to check.",
+                   "Bu araç yalnızca kendi bağlantınıza ve kendi modeminize bakar; amacı ağınızı hızlıca anlamanızı "
+                   "ve kontrol etmenizi sağlamaktır. Başka hiçbir cihazı incelemez ve kimseye saldırmak için "
+                   "değildir. Yalnızca size ait ya da kontrol etme izniniz olan ağlarda kullanın."),
     "nx_k_wifi": ("Wi-Fi", "Wi-Fi"),
     "nx_k_ethernet": ("Ethernet (cable)", "Ethernet (kablolu)"),
     "nx_k_virtual": ("Virtual adapter", "Sanal kart"),
@@ -703,7 +709,9 @@ class View(ToolView):
         self.scan_btn = ui.button(self.head, t("nx_scan"), self.scan_all, 140, primary=True)
         self.scan_btn.pack(side="right")
         self.info = ctk.CTkLabel(self.body, text=t("nx_loading"), font=("Segoe UI", 12), text_color=MUTED, anchor="w")
-        self.info.pack(fill="x", pady=(0, 8))
+        self.info.pack(fill="x", pady=(0, 2))
+        ctk.CTkLabel(self.body, text=t("nx_purpose"), font=("Segoe UI", 11), text_color=MUTED, anchor="w",
+                     justify="left", wraplength=900).pack(fill="x", pady=(0, 8))
         main = ctk.CTkFrame(self.body, fg_color=BG)
         main.pack(fill="both", expand=True)
         main.grid_columnconfigure(0, weight=1)

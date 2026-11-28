@@ -170,7 +170,7 @@ The release exes come from the workflow, not from your machine; the local build 
 (`benchwise/__init__.py`) a few seconds after start. If its tag is newer than the running version
 (not a draft or pre-release), a card with a blinking amber frame appears at the bottom right; it
 opens a panel with the release notes and a download button (the release's `Benchwise.exe`). Only a
-`Benchwise/<version>` user agent is sent. `BENCHWISE_NO_UPDATE_CHECK=1` turns the check off;
+`Benchwise/<version>` user agent is sent. The check can be turned off in Settings, or with `BENCHWISE_NO_UPDATE_CHECK=1`;
 `BENCHWISE_TEST_VERSION=1.0.9` makes the check treat the running program as that version, to try the
 notice against a real release (`$env:BENCHWISE_TEST_VERSION='1.0.9'; .\dist\Benchwise.exe`).
 
@@ -343,7 +343,7 @@ Sürümdeki exe'ler sizin makinenizden değil iş akışından gelir; yerel derl
 (`benchwise/__init__.py`) son sürümünü sorar. Etiket çalışan sürümden yeniyse (taslak veya ön sürüm
 değilse) sağ altta sarı-turuncu çerçevesi yanıp sönen bir kart çıkar; kart, sürüm notlarını ve
 indirme düğmesini (sürümdeki `Benchwise.exe`) gösteren bir panel açar. Yalnızca `Benchwise/<sürüm>`
-tanıtıcısı gönderilir. `BENCHWISE_NO_UPDATE_CHECK=1` kontrolü kapatır; `BENCHWISE_TEST_VERSION=1.0.9`
+tanıtıcısı gönderilir. Kontrol Ayarlar'dan ya da `BENCHWISE_NO_UPDATE_CHECK=1` ile kapatılır; `BENCHWISE_TEST_VERSION=1.0.9`
 kontrolün programı o sürümdeymiş gibi görmesini sağlar, böylece bildirim gerçek bir sürüme karşı
 denenebilir (`$env:BENCHWISE_TEST_VERSION='1.0.9'; .\dist\Benchwise.exe`).
 

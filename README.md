@@ -338,6 +338,12 @@ MIT License, see [LICENSE](LICENSE). The software is provided without warranty. 
 to the source disk during recovery, but no recovery tool can guarantee a result. For
 irreplaceable data on a physically damaged disk, consult a professional recovery service first.
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org). How releases are built, who approves them and which
+network connections the program makes: [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
+
 ---
 
 # Türkçe
@@ -528,3 +534,10 @@ değiştirilmeden indirilir, Benchwise'ın parçası değildir. Geçit'i size uy
 
 MIT. Yazılım garantisiz sunulur; kurtarma sırasında kaynak diske asla yazmaz, ancak hiçbir
 kurtarma aracı sonuç garantisi veremez.
+
+## Kod imzalama politikası
+
+Ücretsiz kod imzalama [SignPath.io](https://about.signpath.io), sertifika
+[SignPath Foundation](https://signpath.org) tarafından sağlanmaktadır. Sürümlerin nasıl derlendiği,
+kimin onayladığı ve programın hangi ağ bağlantılarını kurduğu:
+[CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md#kod-imzalama-politikası).

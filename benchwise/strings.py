@@ -6,6 +6,16 @@ i18n.STRINGS.update({
     # --- window ---
     "bw_home": ("Home", "Ana sayfa"),
     "bw_tagline": ("Tools for your disks, hardware and Windows", "Diskleriniz, donanımınız ve Windows için araçlar"),
+    "bw_contact": ("Contact:", "İletişim:"),
+    "st_name": ("Settings", "Ayarlar"),
+    "st_update": ("Check for a new version at start", "Açılışta yeni sürüm olup olmadığını kontrol et"),
+    "st_update_d": ("A few seconds after the window opens, Benchwise asks the project's release page whether a "
+                    "newer version exists. Only \"Benchwise/{version}\" is sent; nothing about you or this "
+                    "computer. Turned off, Benchwise makes no connection unless you start a tool that needs one.",
+                    "Pencere açıldıktan birkaç saniye sonra Benchwise, projenin sürüm sayfasına daha yeni bir sürüm "
+                    "olup olmadığını sorar. Yalnızca \"Benchwise/{version}\" gönderilir; sizinle ya da bu "
+                    "bilgisayarla ilgili hiçbir şey gönderilmez. Kapalıyken Benchwise, bağlantı gerektiren bir "
+                    "aracı siz başlatmadıkça hiçbir bağlantı kurmaz."),
     "am_name": ("Administrator", "Yönetici"),
     "am_always": ("always", "her zaman"),
     "am_session": ("this time", "bu oturum"),

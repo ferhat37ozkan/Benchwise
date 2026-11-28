@@ -224,13 +224,15 @@ class Shell(ctk.CTk):
         name = ctk.CTkLabel(bar, text=NAME, font=("Segoe UI Semibold", 22), text_color=TEXT, cursor="hand2")
         name.pack(side="left", padx=(10, 0))
         name.bind("<Button-1>", lambda e: self.go_home())
-        ctk.CTkLabel(bar, text="@" + DOMAIN, font=("Segoe UI", 13), text_color=MUTED).pack(side="left", pady=(7, 0))
         self.crumbs = ctk.CTkFrame(bar, fg_color=BG, height=30)
         self.crumbs.pack(side="left", padx=(14, 0), pady=(4, 0))
         top = dict(height=28, fg_color=CARD, hover_color=BORDER, border_width=1, border_color=BORDER, text_color=TEXT)
         ctk.CTkButton(bar, text=t("lang"), width=84, command=self.switch_language, **top).pack(side="right")
+        ctk.CTkButton(bar, text=t("st_name"), width=84, command=self.settings_dialog, **top).pack(
+            side="right", padx=(0, 8))
         self.build_admin(bar)
         self.build_passage(bar)
+        self.build_footer()
         # Every page and tool view sits in the same cell of the body and stays there; switching only
         # raises one above the others.  Nothing is unmapped and re-laid out, so there is no flicker.
         self.body = ctk.CTkFrame(self, fg_color=BG)
@@ -244,6 +246,19 @@ class Shell(ctk.CTk):
         self.after(300, self.prebuild)
         if getattr(self, "notice", None) is not None:
             self.notice.rebuild()
+
+    def build_footer(self):
+        """A thin bar along the bottom: version on the left, the contact address on the right."""
+        foot = ctk.CTkFrame(self, fg_color=CARD, corner_radius=0, height=26, border_width=0)
+        foot.pack(side="bottom", fill="x")
+        ctk.CTkFrame(foot, fg_color=BORDER, height=1, corner_radius=0).pack(side="top", fill="x")
+        ctk.CTkLabel(foot, text="%s %s" % (NAME, __version__), font=("Segoe UI", 11), text_color=MUTED).pack(
+            side="left", padx=22, pady=2)
+        mail = ctk.CTkLabel(foot, text=APP_NAME, font=("Segoe UI", 11, "underline"), text_color=ACCENT,
+                            cursor="hand2")
+        mail.pack(side="right", padx=(0, 22), pady=2)
+        mail.bind("<Button-1>", lambda e: os.startfile("mailto:" + APP_NAME))
+        ctk.CTkLabel(foot, text=t("bw_contact"), font=("Segoe UI", 11), text_color=MUTED).pack(side="right", padx=(0, 6))
 
     def check_update(self):
         """Ask GitHub in the background; show the card if a newer release exists."""
@@ -690,6 +705,33 @@ class Shell(ctk.CTk):
                 self.passage_repair()
             ctk.CTkButton(buttons, text=t("ps_fix"), width=120, command=fix, fg_color=WARN).pack(
                 side="right", padx=(0, 8))
+        win.update_idletasks()
+        x = self.winfo_rootx() + self.winfo_width() - win.winfo_reqwidth() - 40
+        win.geometry("+%d+%d" % (max(x, 0), self.winfo_rooty() + 60))
+        win.after(50, win.focus_force)
+
+    def settings_dialog(self):
+        """Program-wide choices; for now whether the update check runs at start."""
+        old = getattr(self, "settings_win", None)
+        if old is not None and old.winfo_exists():
+            return old.focus_force()
+        win = self.settings_win = ctk.CTkToplevel(self, fg_color=BG)
+        win.title(t("st_name"))
+        win.resizable(False, False)
+        win.transient(self)
+        box = ctk.CTkFrame(win, fg_color=BG)
+        box.pack(fill="both", expand=True, padx=22, pady=18)
+        ctk.CTkLabel(box, text=t("st_name"), font=("Segoe UI Semibold", 20), text_color=TEXT, anchor="w").pack(fill="x")
+        upd = tk.BooleanVar(value=settings.get("update_check", True) is not False)
+        ctk.CTkCheckBox(box, text=t("st_update"), variable=upd,
+                        command=lambda: settings.put("update_check", bool(upd.get())),
+                        font=("Segoe UI", 12), text_color=TEXT, checkbox_width=18, checkbox_height=18).pack(
+            anchor="w", pady=(14, 4))
+        ctk.CTkLabel(box, text=t("st_update_d", version=__version__), font=("Segoe UI", 12), text_color=MUTED,
+                     anchor="w", justify="left", wraplength=460).pack(fill="x", padx=(26, 0))
+        buttons = ctk.CTkFrame(box, fg_color=BG)
+        buttons.pack(fill="x", pady=(16, 0))
+        ctk.CTkButton(buttons, text=t("tc_close"), width=100, command=win.destroy, fg_color=ACCENT).pack(side="right")
         win.update_idletasks()
         x = self.winfo_rootx() + self.winfo_width() - win.winfo_reqwidth() - 40
         win.geometry("+%d+%d" % (max(x, 0), self.winfo_rooty() + 60))

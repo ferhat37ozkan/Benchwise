@@ -9,7 +9,7 @@ VSVersionInfo(
       StringStruct('InternalName', 'Benchwise'),
       StringStruct('LegalCopyright', 'IdlePose.com - MIT License'),
       StringStruct('OriginalFilename', 'Benchwise.exe'),
-      StringStruct('ProductName', 'Benchwise@idlepose.com'),
+      StringStruct('ProductName', 'Benchwise'),
       StringStruct('ProductVersion', '1.6.2')])]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
   ]
