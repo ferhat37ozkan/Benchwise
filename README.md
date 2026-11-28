@@ -12,7 +12,7 @@ repair; junk files, duplicates and space analysis. The best known one, **File Re
 RecoveryTool), gets files back from **formatted**, **deleted** or **invisible** disks with their
 **original names and folder structure**.
 
-**Passage**, the switch at the top right, opens sites and apps that are blocked in Türkiye without a VPN
+**Passage**, the switch at the top right, opens sites and apps that your internet provider blocks, without a VPN
 ([see below](#passage)).
 
 Most of the rest of this page describes File Recovery.
@@ -289,18 +289,22 @@ To work on the interface without touching any disk, point `BENCHWISE_FAKE_DISKS`
 ## Passage
 
 A switch at the top right of the window (and in the menu of the Benchwise icon next to the clock) opens
-sites and apps that are blocked in Türkiye, without a VPN and without slowing anything else down.
-Blocks come in two layers, and Passage answers them one at a time, stopping at the first that is enough:
+sites and apps that your internet provider blocks, without a VPN and without slowing anything else down.
+It works with any provider that blocks through DNS or by reading the site name in the connection, in any
+country. Blocks come in two layers, and Passage answers them one at a time, stopping at the first that is
+enough:
 
 1. **Encrypted DNS.** Most blocks are DNS answers that point to the provider's warning page. Passage
    sets the connected network adapters to Cloudflare DNS (1.1.1.1) and turns on Windows' own DNS over
-   HTTPS for them, so the provider can neither read nor change the answers. Nothing is installed. If a
+   HTTPS for them, so the provider can neither read nor change the answers. This works for every site and
+   with every provider. Nothing is installed. If a
    network refuses encrypted DNS, plain Cloudflare DNS is used and Passage says so.
 2. **Packet engine**, only if layer 1 is not enough. Where the provider also reads the site name inside
    the connection (SNI), Passage runs [zapret](https://github.com/bol-van/zapret)'s `winws` as the Windows
    service `BenchwisePassage`. It reshapes only the packets of the affected sites (fake and split packets)
-   so the provider's filter cannot match them, voice chat included. Presets for providers in Türkiye are
-   tried in turn and the first that gets through is kept. zapret is downloaded once, on demand, from its
+   so the provider's filter cannot match them, voice chat included. Several presets are tried in turn
+   and the first that gets through is kept; they were tuned on providers in Türkiye, so with other
+   providers one of them may or may not get through. zapret is downloaded once, on demand, from its
    official GitHub release (SHA-256 checked) into `%ProgramData%\Benchwise\Passage`, which standard users
    can read but not change, because the service runs as SYSTEM.
 
@@ -375,7 +379,7 @@ dosyalar ve alan analizi. En bilineni **Dosya Kurtarma** (eski adıyla RecoveryT
 **biçimlendirilmiş**, **silinmiş** veya Windows'ta **görünmeyen** disklerdeki dosyaları **özgün adları ve
 klasör yapısıyla** geri getirir.
 
-Sağ üstteki **Geçit** anahtarı, Türkiye'de engellenen site ve uygulamaları VPN olmadan açar
+Sağ üstteki **Geçit** anahtarı, internet servis sağlayıcınızın engellediği site ve uygulamaları VPN olmadan açar
 ([aşağıda](#geçit)).
 
 Bu sayfanın geri kalanının çoğu Dosya Kurtarma'yı anlatır.
@@ -498,19 +502,22 @@ olduğunu ve yazılımla düzeltilemeyeceğini açıkça söyler.
 
 ## Geçit
 
-Pencerenin sağ üstündeki anahtar (ve saatin yanındaki Benchwise simgesinin menüsü), Türkiye'de engellenen
-site ve uygulamaları VPN olmadan, başka hiçbir şeyi yavaşlatmadan açar. Engeller iki katmanlıdır; Geçit
-bunlara sırayla cevap verir ve yeten ilk katmanda durur:
+Pencerenin sağ üstündeki anahtar (ve saatin yanındaki Benchwise simgesinin menüsü), internet servis
+sağlayıcınızın engellediği site ve uygulamaları VPN olmadan, başka hiçbir şeyi yavaşlatmadan açar. DNS ile
+ya da bağlantıdaki site adını okuyarak engelleyen her sağlayıcıda, her ülkede çalışır. Engeller iki
+katmanlıdır; Geçit bunlara sırayla cevap verir ve yeten ilk katmanda durur:
 
 1. **Şifreli DNS.** Engellerin çoğu, siteyi servis sağlayıcının uyarı sayfasına yönlendiren DNS
    cevaplarıdır. Geçit bağlı ağ kartlarını Cloudflare DNS'e (1.1.1.1) çevirir ve Windows'un kendi şifreli
-   DNS'ini (DNS over HTTPS) açar; sağlayıcı cevapları ne okuyabilir ne değiştirebilir. Hiçbir şey kurulmaz.
+   DNS'ini (DNS over HTTPS) açar; sağlayıcı cevapları ne okuyabilir ne değiştirebilir. Bu her sitede ve her
+   sağlayıcıda çalışır. Hiçbir şey kurulmaz.
    Ağ şifreli DNS'e izin vermezse şifresiz Cloudflare DNS kullanılır ve Geçit bunu söyler.
 2. **Paket motoru**, yalnızca 1. katman yetmezse. Sağlayıcı bağlantının içindeki site adını da (SNI)
    okuyorsa Geçit, [zapret](https://github.com/bol-van/zapret)'in `winws` programını `BenchwisePassage`
    adlı Windows hizmeti olarak çalıştırır. Yalnızca ilgili sitelere giden paketlerin şeklini değiştirir
    (sahte ve bölünmüş paketler), sağlayıcının filtresi onları tanıyamaz; sesli sohbet de dahildir.
-   Türkiye'deki servis sağlayıcıları için hazır ayarlar sırayla denenir, engeli aşan ilk ayar kalır.
+   Birkaç hazır ayar sırayla denenir, engeli aşan ilk ayar kalır. Ayarlar Türkiye'deki sağlayıcılarda
+   denenerek hazırlandı; başka sağlayıcılarda içlerinden biri işe yarayabilir de yaramayabilir de.
    zapret yalnızca gerektiğinde, resmi GitHub sürümünden bir kez indirilir (SHA-256 kontrollü) ve
    `%ProgramData%\Benchwise\Passage` klasörüne konur; hizmet SYSTEM olarak çalıştığı için standart
    kullanıcılar bu klasörü okuyabilir ama değiştiremez.

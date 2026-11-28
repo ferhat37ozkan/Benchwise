@@ -170,7 +170,7 @@ class Shell(ctk.CTk):
         self.told_hidden = False
         self.app_icon_image = None
         from . import passage
-        self.passage_on = passage.is_on()   # Passage (Geçit): sites blocked in Turkey
+        self.passage_on = passage.is_on()   # Passage (Geçit): opens blocked sites
         self.passage_busy = None            # time the running switch started, while it runs
         self.passage_repairing = False      # the running step is a repair, not a switch
         self.passage_problems = []          # problems seen in two checks in a row (passage.problems)

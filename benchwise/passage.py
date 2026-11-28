@@ -1,6 +1,6 @@
-"""Passage (Geçit): opens sites and apps that are blocked in Türkiye, without a VPN.
+"""Passage (Geçit): opens sites and apps that the internet provider blocks, without a VPN.
 
-Blocks in Türkiye come in two layers, and Passage answers them one at a time, stopping at the first
+Provider blocks come in two layers, and Passage answers them one at a time, stopping at the first
 that is enough (so most PCs never get a driver):
 
 1. **DNS.**  The ISP's DNS answers a blocked name with the address of its warning page.  Passage
@@ -10,8 +10,8 @@ that is enough (so most PCs never get a driver):
 2. **DPI.**  Where the ISP also reads the site name in the first packet of a connection (SNI), Passage
    runs zapret's ``winws`` as a Windows service (``BenchwisePassage``).  winws reshapes only the
    packets of the listed sites (fake packets, split packets) so the ISP's filter cannot match them,
-   and handles voice chat (UDP) too.  Presets for ISPs in Türkiye are tried in turn and the first
-   one that gets through is kept.  zapret is downloaded once from its official GitHub release
+   and handles voice chat (UDP) too.  Presets are tried in turn and the first one that gets
+   through is kept; they were tuned on ISPs in Türkiye.  zapret is downloaded once from its official GitHub release
    (SHA-256 checked) into %ProgramData%\\Benchwise\\Passage, readable but not writable for
    standard users, since the service runs as SYSTEM.
 
@@ -113,16 +113,16 @@ i18n.STRINGS.update({
     "ps_show_tray": ("Show the Passage icon next to the clock", "Geçit simgesini saatin yanında göster"),
     "ps_tray_hint": ("Right-click to switch", "Açıp kapatmak için sağ tıklayın"),
     "ps_now": ("Now: {state}", "Şu an: {state}"),
-    "ps_info": ("Passage opens sites and apps blocked in Türkiye, without a VPN and without slowing "
-                "anything else down.\n\n"
+    "ps_info": ("Passage opens sites and apps that your internet provider blocks, without a VPN and without "
+                "slowing anything else down.\n\n"
                 "1. It turns on encrypted DNS (Cloudflare), so your provider cannot redirect the site to its "
                 "warning page.\n"
                 "2. Only if that is not enough, it starts a small packet engine (zapret) that changes the shape of "
                 "the packets going to those sites, so the provider's filter cannot recognise them; voice chat "
                 "is covered too.\n\n"
                 "It stays on after a restart. Switching it off puts your previous network settings back exactly.",
-                "Geçit, Türkiye'de engellenen site ve uygulamaları VPN olmadan, başka hiçbir şeyi "
-                "yavaşlatmadan açar.\n\n"
+                "Geçit, internet servis sağlayıcınızın engellediği site ve uygulamaları VPN olmadan, başka "
+                "hiçbir şeyi yavaşlatmadan açar.\n\n"
                 "1. Şifreli DNS'i (Cloudflare) açar; böylece servis sağlayıcınız siteyi uyarı sayfasına "
                 "yönlendiremez.\n"
                 "2. Bu yetmezse küçük bir paket motorunu (zapret) başlatır: o sitelere giden paketlerin şeklini "
@@ -453,8 +453,8 @@ def _install_service(args):
     p = _run(["sc", "create", SERVICE, "binPath=", bin_path, "start=", "auto", "DisplayName=", "Benchwise Passage"])
     if p.returncode != 0:
         raise RuntimeError((p.stdout or p.stderr).strip() or "sc create failed")
-    _run(["sc", "description", SERVICE, "Benchwise Passage: opens sites blocked in Türkiye "
-          "without a VPN (zapret winws). Switch it off in Benchwise."])
+    _run(["sc", "description", SERVICE, "Benchwise Passage: opens sites blocked by the internet "
+          "provider without a VPN (zapret winws). Switch it off in Benchwise."])
     _run(["sc", "failure", SERVICE, "reset=", "86400", "actions=", "restart/5000/restart/10000/restart/60000"])
     p = _run(["sc", "start", SERVICE])
     for _ in range(20):
