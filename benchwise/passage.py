@@ -38,8 +38,8 @@ import time
 import urllib.request
 import zipfile
 
-from recoverytool import i18n
-from recoverytool.i18n import t
+from benchwise.recovery import i18n
+from benchwise.recovery.i18n import t
 
 SERVICE = "BenchwisePassage"
 RUN_VALUE = "Benchwise Passage"            # HKCU\...\Run: Benchwise next to the clock at sign-in

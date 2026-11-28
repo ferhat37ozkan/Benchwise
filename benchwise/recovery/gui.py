@@ -107,10 +107,10 @@ class RecoveryView(ctk.CTkFrame):
         self.after(80, self.poll)
         self.after(500, self.tick)
         self.after(200, self.startup_checks)
-        self.selftest = os.environ.get("RECOVERYTOOL_SELFTEST")  # "image|destination[|keep]": used by the UI test
+        self.selftest = os.environ.get("BENCHWISE_SELFTEST")  # "image|destination[|keep]": used by the UI test
         if self.selftest:
             self.after(2500, self.run_selftest)
-        self.uitest = os.environ.get("RECOVERYTOOL_UITEST")      # "select=<row id>[;troubleshoot]": UI test
+        self.uitest = os.environ.get("BENCHWISE_UITEST")      # "select=<row id>[;troubleshoot]": UI test
 
     def run_selftest(self):
         image, dest = self.selftest.split("|")[:2]

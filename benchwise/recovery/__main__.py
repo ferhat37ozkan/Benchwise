@@ -1,4 +1,4 @@
-"""`python -m recoverytool` starts the desktop app; with arguments it runs the command line."""
+"""`python -m benchwise.recovery` starts the desktop app; with arguments it runs the command line."""
 
 import sys
 

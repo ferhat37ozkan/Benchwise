@@ -12,7 +12,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from recoverytool import i18n  # noqa: E402
+from benchwise.recovery import i18n  # noqa: E402
 
 from benchwise import art, launch, monitor, strings  # noqa: E402,F401
 from benchwise.diskhealth import amdraid, verdict  # noqa: E402

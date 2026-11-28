@@ -10,9 +10,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from recoverytool import allocation, exfat, fat32, ntfs, scanner  # noqa: E402
-from recoverytool.model import human_size  # noqa: E402
-from recoverytool.source import Source  # noqa: E402
+from benchwise.recovery import allocation, exfat, fat32, ntfs, scanner  # noqa: E402
+from benchwise.recovery.model import human_size  # noqa: E402
+from benchwise.recovery.source import Source  # noqa: E402
 
 
 def main():

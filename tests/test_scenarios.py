@@ -32,7 +32,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from recoverytool.engine import Options, run_recovery  # noqa: E402
+from benchwise.recovery.engine import Options, run_recovery  # noqa: E402
 
 SIZE_MB = 320
 # name: (first filesystem, action, second filesystem)
@@ -155,8 +155,8 @@ def undo_trim(before, after):
     in use by the current filesystem (so the filesystem did not write those zeros itself) is put
     back from the copy taken before the destructive step.
     """
-    from recoverytool import allocation
-    from recoverytool.source import Source
+    from benchwise.recovery import allocation
+    from benchwise.recovery.source import Source
     src = Source(after)
     alloc, _ = allocation.current_allocation(src)
     src.close()
@@ -271,7 +271,7 @@ def run_scenario(name, workdir, keep=False):
 def main():
     names = [a for a in sys.argv[1:] if not a.startswith("-")] or list(SCENARIOS)
     keep = "--keep" in sys.argv
-    workdir = os.path.join(tempfile.gettempdir(), "recoverytool-tests")
+    workdir = os.path.join(tempfile.gettempdir(), "benchwise-tests")
     os.makedirs(workdir, exist_ok=True)
     results, failed = [], False
     for n in names:

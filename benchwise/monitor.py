@@ -14,7 +14,7 @@ from __future__ import annotations
 import threading
 import time
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from . import art, settings
 from .diskhealth import amdraid, data, verdict

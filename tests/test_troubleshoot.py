@@ -11,9 +11,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-os.environ["RECOVERYTOOL_FAKE_DISKS"] = os.path.join(ROOT, "docs", "demo-disks.json")
+os.environ["BENCHWISE_FAKE_DISKS"] = os.path.join(ROOT, "docs", "demo-disks.json")
 
-from recoverytool import disks, i18n, troubleshoot  # noqa: E402
+from benchwise.recovery import disks, i18n, troubleshoot  # noqa: E402
 
 
 def keys(findings):

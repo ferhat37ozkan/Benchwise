@@ -10,8 +10,8 @@ from tkinter import messagebox, ttk
 
 import customtkinter as ctk
 
-from recoverytool.i18n import t
-from recoverytool.model import human_size
+from benchwise.recovery.i18n import t
+from benchwise.recovery.model import human_size
 
 from .. import livemode, monitor, settings, ui
 from ..ui import BG, BORDER, CARD, CARD_HOVER, LEVEL, MUTED, TEXT

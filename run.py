@@ -40,5 +40,5 @@ elif sys.stdout is None:
         "Benchwise", 0x40)
     sys.exit(2)
 else:
-    from recoverytool.cli import main
+    from benchwise.recovery.cli import main
     sys.exit(main())

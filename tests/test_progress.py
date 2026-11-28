@@ -17,8 +17,8 @@ import threading
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from recoverytool.engine import ANALYZE_STEPS, Engine, Options  # noqa: E402
-from recoverytool.source import Source  # noqa: E402
+from benchwise.recovery.engine import ANALYZE_STEPS, Engine, Options  # noqa: E402
+from benchwise.recovery.source import Source  # noqa: E402
 
 CS, MFT_LCN = 4096, 4
 DIRS, FILES = 300, 6000

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6.2
+
+Changed
+
+- The File Recovery package moved from `recoverytool` to `benchwise.recovery`; every import updated.
+- Update check reads `ferhat37ozkan/Benchwise` (`REPO`); older versions reach it through the GitHub redirect.
+- One data folder, `%LOCALAPPDATA%\Benchwise` (`benchwise.appdata`): saved scans and `locked_disks.json`
+  are moved there from `%LOCALAPPDATA%\RecoveryTool` on first start, merging, never overwriting.
+- Development switches are `BENCHWISE_*`; the old `RECOVERYTOOL_*` names still work. Report folder is
+  `Benchwise-Report`; the resume hint names `Benchwise-cli`.
+- Releases are built by GitHub Actions (`.github/workflows/build.yml`) as draft releases, ready for
+  code signing.
+
+
 ## 1.6.1
 
 Changed

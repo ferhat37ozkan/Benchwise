@@ -42,7 +42,7 @@ class Category:
 
 
 def _recovery(master):
-    from recoverytool.gui import RecoveryView
+    from benchwise.recovery.gui import RecoveryView
     return RecoveryView(master)
 
 

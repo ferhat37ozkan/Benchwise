@@ -6,7 +6,7 @@ disks and disks with no recognisable (RAW) filesystem.
 
 Nothing here formats, initialises, partitions or deletes anything.
 
-Set RECOVERYTOOL_FAKE_DISKS to a JSON file (see docs/demo-disks.json) to run the interface
+Set BENCHWISE_FAKE_DISKS to a JSON file (see docs/demo-disks.json) to run the interface
 against a made-up disk list.  In that mode no disk is queried and every operation is refused.
 """
 
@@ -57,7 +57,7 @@ if ($p) {
 
 
 def fake_mode():
-    return bool(os.environ.get("RECOVERYTOOL_FAKE_DISKS"))
+    return bool(os.environ.get("BENCHWISE_FAKE_DISKS"))
 
 
 def is_admin():
@@ -89,7 +89,7 @@ def _run(script, timeout=120):
 def list_disks():
     """Return a list of dicts describing every disk (see ``_LIST_SCRIPT`` for the fields)."""
     if fake_mode():
-        with open(os.environ["RECOVERYTOOL_FAKE_DISKS"], encoding="utf-8") as f:
+        with open(os.environ["BENCHWISE_FAKE_DISKS"], encoding="utf-8") as f:
             disks = json.load(f)
     else:
         code, out, err = _powershell(_LIST_SCRIPT)
@@ -220,9 +220,8 @@ def health(disk_number):
 
 # -- crash-safe record of disks we locked, so a later start can release them ---------------
 def _state_file():
-    base = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "RecoveryTool")
-    os.makedirs(base, exist_ok=True)
-    return os.path.join(base, "locked_disks.json")
+    from benchwise import appdata
+    return os.path.join(appdata.folder(), "locked_disks.json")
 
 
 def pending_locks():

@@ -18,8 +18,8 @@ from tkinter import messagebox
 
 import customtkinter as ctk
 
-from recoverytool import i18n
-from recoverytool.i18n import t
+from benchwise.recovery import i18n
+from benchwise.recovery.i18n import t
 
 from . import APP_NAME, DOMAIN, NAME, __version__, art, elevate, settings, strings  # noqa: F401  (strings fills the table)
 from .registry import CATEGORIES, find_tool
@@ -155,7 +155,7 @@ class Shell(ctk.CTk):
         selfupdate.cleanup()                        # what an earlier update left behind
         self.after(8000, selfupdate.cleanup)        # the old exe may still have been closing
         cat, tool = find_tool(open_tool) if open_tool else (None, None)
-        if os.environ.get("RECOVERYTOOL_SELFTEST") or os.environ.get("RECOVERYTOOL_UITEST"):
+        if os.environ.get("BENCHWISE_SELFTEST") or os.environ.get("BENCHWISE_UITEST"):
             cat, tool = find_tool("disk.recovery")
         if tool is not None:
             self.after(10, lambda: self.open_tool(cat, tool))
@@ -866,7 +866,7 @@ def _icon_exe():
 
 
 def main(open_tool=None, hidden=False, admin_mode=None):
-    forced = os.environ.get("RECOVERYTOOL_LANG")          # "en" or "tr" overrides the Windows language
+    forced = os.environ.get("BENCHWISE_LANG")          # "en" or "tr" overrides the Windows language
     i18n.set_language(forced) if forced else i18n.detect()
     ctk.set_appearance_mode("dark")
     Shell(open_tool, hidden=hidden, admin_mode=admin_mode).mainloop()

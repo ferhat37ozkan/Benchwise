@@ -5,7 +5,7 @@ one go.  So the catalogue of everything that was found is kept in a small SQLite
 with what has been recovered so far.  The user can recover a part, move it away, and come back
 for the rest - today or next week - without scanning again.
 
-Two kinds of files live in the data folder (``%LOCALAPPDATA%\\RecoveryTool``):
+Two kinds of files live in the data folder (``%LOCALAPPDATA%\\Benchwise``):
   * ``scans\\*.rtscan``    a finished scan: catalogue + recovery state of every file,
   * ``partial\\*.rtpart``  the position and findings of a scan that was stopped half-way.
 Neither is ever written to the disk that is being recovered.
@@ -40,8 +40,8 @@ _COLUMNS = ("id, vol, cat, top, rel, name, is_dir, size, ctime, atime, mtime, at
 
 
 def data_dir():
-    base = os.environ.get("RECOVERYTOOL_DATA")
-    return base or os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "RecoveryTool")
+    from benchwise import appdata
+    return appdata.folder()
 
 
 def sessions_dir(base=None):

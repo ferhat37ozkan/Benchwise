@@ -26,10 +26,10 @@ from tkinter import filedialog
 
 import customtkinter as ctk
 
-from recoverytool import disks as disklist
-from recoverytool.engine import long_path
-from recoverytool.i18n import t
-from recoverytool.source import Source, SourceLost
+from benchwise.recovery import disks as disklist
+from benchwise.recovery.engine import long_path
+from benchwise.recovery.i18n import t
+from benchwise.recovery.source import Source, SourceLost
 
 from .. import settings, ui
 from ..toolkit import ToolView, card, human, icon_button, note, powershell_json, texts

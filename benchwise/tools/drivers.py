@@ -10,7 +10,7 @@ from tkinter import filedialog
 
 import customtkinter as ctk
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from .. import elevate, ui
 from ..toolkit import ToolView, as_list, card, note, powershell_json, run_command, scroll_body, table, texts

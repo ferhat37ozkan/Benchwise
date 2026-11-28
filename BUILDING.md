@@ -17,8 +17,8 @@ The recovery engine has no third-party dependencies. The only package the app ne
 ## Run from source
 
 ```powershell
-git clone https://github.com/ferhat37ozkan/RecoveryTool.git
-cd RecoveryTool
+git clone https://github.com/ferhat37ozkan/Benchwise.git
+cd Benchwise
 py -3.12 -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
 .\.venv\Scripts\python run.py
@@ -48,14 +48,14 @@ stops if it is not.
 ## Working on the interface without touching a disk
 
 ```powershell
-$env:RECOVERYTOOL_FAKE_DISKS = "docs\demo-disks.json"
+$env:BENCHWISE_FAKE_DISKS = "docs\demo-disks.json"
 .\.venv\Scripts\python run.py
 ```
 
 With that variable set the app shows the made-up disks from the JSON file, does not query any
 real disk, and refuses every disk operation. It does not need an elevated prompt. Opening an
 image file still works, so the whole recovery flow can be exercised this way.
-`RECOVERYTOOL_LANG` (`en` or `tr`) forces the interface language.
+`BENCHWISE_LANG` (`en` or `tr`) forces the interface language.
 
 ## Build the exe
 
@@ -116,7 +116,7 @@ The first three work on files and a made-up disk list. `test_layouts.py` does mo
 a disk image of your own (any image with a partition Windows can read):
 
 ```powershell
-$env:RECOVERYTOOL_TEST_IMAGE = "D:\images\stick.img"
+$env:BENCHWISE_TEST_IMAGE = "D:\images\stick.img"
 .\.venv\Scripts\python tests\test_layouts.py
 ```
 
@@ -136,11 +136,11 @@ To see what the scanner finds in an image without recovering anything:
 
 ## Where things are when you change something
 
-- Version number: `recoverytool\__init__.py` and `tools\version_info.txt`. Keep them in sync.
-- Interface texts, English and Turkish: `recoverytool\i18n.py`. Each entry is an
+- Version number: `benchwise\__init__.py` and `tools\version_info.txt`. Keep them in sync.
+- Interface texts, English and Turkish: `benchwise\recovery\i18n.py`. Each entry is an
   `(english, turkish)` pair.
 - Icon: `tools\make_icon.py` draws it and writes `assets\icon.ico`.
-- Filesystem support: one module per filesystem (`fat32.py`, `exfat.py`, `ntfs.py`). Each
+- Filesystem support: one module per filesystem (`benchwise\recovery\fat32.py`, `exfat.py`, `ntfs.py`). Each
   exposes `find_volumes(src, scan, log)` and returns `Volume` objects; `engine.py` does not care
   which filesystem they came from.
 
@@ -150,13 +150,19 @@ To see what the scanner finds in an image without recovering anything:
 2. Write the release notes in `docs/release-notes/<version>.md`, in both languages (format below).
 3. Run `.\build.ps1`.
 4. Start the exe once and recover something from an image to make sure the build works.
-5. Tag and upload:
+5. Push the commit and a tag. GitHub Actions (`.github/workflows/build.yml`) builds both exes from
+   that commit, signs them once signing is set up, and creates a **draft** release with the notes:
 
 ```powershell
+git push origin main
 git tag v1.1.0
 git push origin v1.1.0
-gh release create v1.1.0 dist\Benchwise.exe dist\Benchwise-cli.exe --title "Benchwise 1.1.0" --notes-file docs\release-notes\1.1.0.md
+gh run watch                                   # wait for the Build workflow
+gh release edit v1.1.0 --draft=false           # publish; only now does the update notice see it
 ```
+
+Do not run `gh release create` by hand any more: the workflow would fail on the existing release.
+The release exes come from the workflow, not from your machine; the local build is for testing.
 
 `dist\` is in `.gitignore` on purpose. The exe goes into the release, not into the repository.
 
@@ -201,8 +207,8 @@ Kurtarma motorunun dış bağımlılığı yok. Uygulamanın ihtiyaç duyduğu t
 ## Kaynaktan çalıştırma
 
 ```powershell
-git clone https://github.com/ferhat37ozkan/RecoveryTool.git
-cd RecoveryTool
+git clone https://github.com/ferhat37ozkan/Benchwise.git
+cd Benchwise
 py -3.12 -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
 .\.venv\Scripts\python run.py
@@ -231,13 +237,13 @@ herhangi bir alan için yapar, örneğin `--list` çıktısındaki ayrılmamış
 ## Hiçbir diske dokunmadan arayüz üzerinde çalışmak
 
 ```powershell
-$env:RECOVERYTOOL_FAKE_DISKS = "docs\demo-disks.json"
+$env:BENCHWISE_FAKE_DISKS = "docs\demo-disks.json"
 .\.venv\Scripts\python run.py
 ```
 
 Bu değişken ayarlıyken uygulama JSON dosyasındaki örnek diskleri gösterir, gerçek hiçbir diski
 sorgulamaz ve bütün disk işlemlerini reddeder. Yönetici olmak gerekmez. İmaj dosyası açmak yine
-çalışır; kurtarma akışının tamamı bu şekilde denenebilir. `RECOVERYTOOL_LANG` (`en` ya da `tr`)
+çalışır; kurtarma akışının tamamı bu şekilde denenebilir. `BENCHWISE_LANG` (`en` ya da `tr`)
 arayüz dilini zorlar.
 
 ## Exe derleme
@@ -283,7 +289,7 @@ Exe'yi birine vermeden önce bilmeniz gereken iki şey:
 verirseniz (Windows'un okuyabildiği bir bölüm içeren herhangi bir imaj) daha fazlasını sınar:
 
 ```powershell
-$env:RECOVERYTOOL_TEST_IMAGE = "D:\imajlar\bellek.img"
+$env:BENCHWISE_TEST_IMAGE = "D:\imajlar\bellek.img"
 .\.venv\Scripts\python tests\test_layouts.py
 ```
 
@@ -303,11 +309,11 @@ Kurtarma yapmadan, tarayıcının bir imajda ne bulduğunu görmek için:
 
 ## Değişiklik yaparken neyin nerede olduğu
 
-- Sürüm numarası: `recoverytool\__init__.py` ve `tools\version_info.txt`. İkisi aynı olmalı.
-- Arayüz metinleri (İngilizce ve Türkçe): `recoverytool\i18n.py`. Her satır
+- Sürüm numarası: `benchwise\__init__.py` ve `tools\version_info.txt`. İkisi aynı olmalı.
+- Arayüz metinleri (İngilizce ve Türkçe): `benchwise\recovery\i18n.py`. Her satır
   `(ingilizce, türkçe)` çiftidir.
 - Simge: `tools\make_icon.py` çizer ve `assets\icon.ico` dosyasını yazar.
-- Dosya sistemi desteği: her dosya sistemi için bir modül var (`fat32.py`, `exfat.py`,
+- Dosya sistemi desteği: her dosya sistemi için bir modül var (`benchwise\recovery\fat32.py`, `exfat.py`,
   `ntfs.py`). Her biri `find_volumes(src, scan, log)` işlevini sunar ve `Volume` nesneleri
   döndürür; `engine.py` bunların hangi dosya sisteminden geldiğiyle ilgilenmez.
 
@@ -317,13 +323,19 @@ Kurtarma yapmadan, tarayıcının bir imajda ne bulduğunu görmek için:
 2. Sürüm notlarını iki dilde `docs/release-notes/<sürüm>.md` dosyasına yazın (biçim aşağıda).
 3. `.\build.ps1` çalıştırın.
 4. Exe'yi bir kez açıp bir imajdan kurtarma yaparak derlemenin çalıştığını görün.
-5. Etiketleyip yükleyin:
+5. Commit'i ve etiketi gönderin. GitHub Actions (`.github/workflows/build.yml`) iki exe'yi o
+   commit'ten derler, imzalama kuruluysa imzalar ve notlarla birlikte **taslak** bir sürüm açar:
 
 ```powershell
+git push origin main
 git tag v1.1.0
 git push origin v1.1.0
-gh release create v1.1.0 dist\Benchwise.exe dist\Benchwise-cli.exe --title "Benchwise 1.1.0" --notes-file docs\release-notes\1.1.0.md
+gh run watch                                   # Build iş akışının bitmesini bekleyin
+gh release edit v1.1.0 --draft=false           # yayınlayın; güncelleme bildirimi ancak şimdi görür
 ```
+
+Artık `gh release create` elle çalıştırılmamalı: iş akışı var olan sürüm yüzünden hata verir.
+Sürümdeki exe'ler sizin makinenizden değil iş akışından gelir; yerel derleme deneme içindir.
 
 `dist\` bilerek `.gitignore` içinde. Exe depoya değil, sürüme (release) eklenir.
 

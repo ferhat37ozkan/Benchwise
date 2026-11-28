@@ -1,14 +1,14 @@
 """Command-line interface.
 
-    python -m recoverytool.cli --list
-    python -m recoverytool.cli --disk 1 --dest E:\\Recovered
-    python -m recoverytool.cli --image usb.img --dest E:\\Recovered
+    python -m benchwise --list
+    python -m benchwise --disk 1 --dest E:\\Recovered
+    python -m benchwise --image usb.img --dest E:\\Recovered
 
 The scan is saved.  If the destination fills up, whatever fitted is kept and the rest can be
 fetched later without scanning again:
 
-    python -m recoverytool.cli --scans
-    python -m recoverytool.cli --resume <scan file> --dest F:\\More
+    python -m benchwise --scans
+    python -m benchwise --resume <scan file> --dest F:\\More
 """
 
 from __future__ import annotations

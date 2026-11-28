@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import customtkinter as ctk
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from .. import art, ui
 from ..netscan import collect, probe

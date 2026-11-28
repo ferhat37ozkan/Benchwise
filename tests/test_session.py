@@ -3,7 +3,7 @@
     python tests\\test_session.py
 
 No hardware or administrator rights are needed.  The last part works on a real disk image and
-runs when RECOVERYTOOL_TEST_IMAGE points to one (any image the tool finds files in, for example
+runs when BENCHWISE_TEST_IMAGE points to one (any image the tool finds files in, for example
 a VHD kept by ``test_scenarios.py --keep``).
 """
 
@@ -20,10 +20,10 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from recoverytool import catalog, scanner, session  # noqa: E402
-from recoverytool.engine import RESERVE, Engine, Options, recover_session, run_recovery, scan_source  # noqa: E402
-from recoverytool.model import RECOVERED, Cancelled, Control, Item, Node, is_pending  # noqa: E402
-from recoverytool.source import Source  # noqa: E402
+from benchwise.recovery import catalog, scanner, session  # noqa: E402
+from benchwise.recovery.engine import RESERVE, Engine, Options, recover_session, run_recovery, scan_source  # noqa: E402
+from benchwise.recovery.model import RECOVERED, Cancelled, Control, Item, Node, is_pending  # noqa: E402
+from benchwise.recovery.source import Source  # noqa: E402
 
 
 def test_control():
@@ -193,7 +193,7 @@ def report_rows(summary):
 
 def test_image(image):
     work = tempfile.mkdtemp(prefix="rt_parts_")
-    os.environ["RECOVERYTOOL_DATA"] = os.path.join(work, "data")
+    os.environ["BENCHWISE_DATA"] = os.path.join(work, "data")
     quiet = lambda kind, **kw: None
     try:
         # reference: everything in one go
@@ -212,7 +212,7 @@ def test_image(image):
         out1, out2 = os.path.join(work, "out1"), os.path.join(work, "out2")
         os.makedirs(out1)
         used = lambda: sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out1) for f in fs
-                           if "RecoveryTool-Report" not in d)
+                           if "Benchwise-Report" not in d)
         room = total // 3 + RESERVE
         src = Source(image)
         eng = Engine(src, out1, Options(), quiet, threading.Event())
@@ -261,14 +261,14 @@ def test_image(image):
         out3 = os.path.join(work, "out3")
         stopped = recover_session(scan3, None, out3, Options(), quiet, StopAfter(len(todo) // 2))
         assert stopped["stopped"] and 0 < stopped["recovered"] < len(want)
-        on_disk = sum(len(fs) for d, _, fs in os.walk(out3) if "RecoveryTool-Report" not in d)
+        on_disk = sum(len(fs) for d, _, fs in os.walk(out3) if "Benchwise-Report" not in d)
         assert on_disk == stopped["recovered"], (on_disk, stopped["recovered"])
         assert stopped["pending"] == len(todo) - stopped["recovered"] - stopped["skipped"]
         scan3.close()
         print("image: %d files; %d fitted first, %d later; stopped run kept %d" % (
             len(want), first["recovered"], second["recovered"], stopped["recovered"]))
     finally:
-        os.environ.pop("RECOVERYTOOL_DATA", None)
+        os.environ.pop("BENCHWISE_DATA", None)
         shutil.rmtree("\\\\?\\" + work, ignore_errors=True)
     print("recovering in several goes passed")
 
@@ -277,8 +277,8 @@ if __name__ == "__main__":
     test_control()
     test_interrupted_scan()
     test_catalog()
-    image = os.environ.get("RECOVERYTOOL_TEST_IMAGE")
+    image = os.environ.get("BENCHWISE_TEST_IMAGE")
     if image:
         test_image(image)
     else:
-        print("RECOVERYTOOL_TEST_IMAGE not set: image tests skipped")
+        print("BENCHWISE_TEST_IMAGE not set: image tests skipped")

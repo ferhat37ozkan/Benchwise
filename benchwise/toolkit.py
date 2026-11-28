@@ -17,8 +17,8 @@ from tkinter import ttk
 
 import customtkinter as ctk
 
-from recoverytool import i18n
-from recoverytool.i18n import t
+from benchwise.recovery import i18n
+from benchwise.recovery.i18n import t
 
 from . import ui
 from .ui import BG, BORDER, CARD, MUTED, TEXT

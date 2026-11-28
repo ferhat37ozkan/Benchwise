@@ -16,7 +16,7 @@ import datetime
 import ipaddress
 import struct
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from ..toolkit import as_list, powershell_json, texts
 
@@ -452,7 +452,7 @@ def _finding(level, key, fix=True, **kw):
 
 
 def _strings():
-    from recoverytool import i18n
+    from benchwise.recovery import i18n
     return i18n.STRINGS
 
 

@@ -1,0 +1,96 @@
+# Builds Benchwise.exe and Benchwise-cli.exe on GitHub's Windows machines, so that every
+# released file can be traced back to a commit in this repository (code signing services
+# for open-source projects, such as SignPath Foundation, require this).
+#
+#   - Manual run (Actions tab > Build > Run workflow): builds and keeps the exes as an artifact.
+#   - Pushing a tag like v1.6.2: builds, signs (once signing is set up) and creates a DRAFT
+#     release with the exes. A draft does not trigger the in-app update notice; publish it
+#     by hand after checking it.
+#
+# Signing runs only when the repository variable SIGNPATH_ORGANIZATION_ID is set
+# (Settings > Secrets and variables > Actions > Variables) together with the secret
+# SIGNPATH_API_TOKEN. Until then the workflow builds unsigned exes.
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build the exes
+        shell: pwsh
+        run: .\build.ps1
+
+      - name: Upload unsigned exes
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchwise-unsigned
+          path: |
+            dist/Benchwise.exe
+            dist/Benchwise-cli.exe
+          if-no-files-found: error
+
+  sign:
+    needs: build
+    if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit to SignPath and wait for the signed files
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'Benchwise' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ needs.build.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchwise-signed
+          path: signed/
+          if-no-files-found: error
+
+  release:
+    needs: [build, sign]
+    # runs after a signed build, or after an unsigned one when signing is not set up yet
+    if: ${{ always() && startsWith(github.ref, 'refs/tags/v') && needs.build.result == 'success' && needs.sign.result != 'failure' && needs.sign.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.sign.result == 'success' && 'benchwise-signed' || 'benchwise-unsigned' }}
+          path: out
+
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          ver="${tag#v}"
+          notes="docs/release-notes/${ver}.md"
+          [ -f "$notes" ] || notes=/dev/null
+          (cd out && sha256sum Benchwise.exe Benchwise-cli.exe)
+          gh release create "$tag" out/Benchwise.exe out/Benchwise-cli.exe \
+            --draft --title "Benchwise ${ver}" --notes-file "$notes"

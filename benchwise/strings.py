@@ -1,6 +1,6 @@
-"""Texts of the Benchwise window, added to the shared translation table (``recoverytool.i18n``)."""
+"""Texts of the Benchwise window, added to the shared translation table (``benchwise.recovery.i18n``)."""
 
-from recoverytool import i18n
+from benchwise.recovery import i18n
 
 i18n.STRINGS.update({
     # --- window ---

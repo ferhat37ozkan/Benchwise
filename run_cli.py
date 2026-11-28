@@ -8,6 +8,6 @@ commands that read a disk ask for an administrator terminal instead.
 
 import sys
 
-from recoverytool.cli import main
+from benchwise.recovery.cli import main
 
 sys.exit(main())

@@ -7,7 +7,7 @@ import webbrowser
 
 import customtkinter as ctk
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from .. import ui
 from ..toolkit import ToolView, card, confirm, note, powershell, restore_point, run_command, texts

@@ -14,9 +14,9 @@ from tkinter import filedialog
 
 import customtkinter as ctk
 
-from recoverytool import disks as disklist
-from recoverytool.i18n import t
-from recoverytool.source import Source
+from benchwise.recovery import disks as disklist
+from benchwise.recovery.i18n import t
+from benchwise.recovery.source import Source
 
 from .. import ptable, ui
 from ..toolkit import ToolView, card, human, note, table, texts

@@ -9,8 +9,8 @@ from tkinter import messagebox
 
 import customtkinter as ctk
 
-from recoverytool import i18n
-from recoverytool.i18n import t
+from benchwise.recovery import i18n
+from benchwise.recovery.i18n import t
 
 from . import __version__, selfupdate, update
 from .ui import ACCENT, BAD, BG, BORDER, CARD, MUTED, TEXT, button

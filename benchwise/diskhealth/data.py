@@ -21,7 +21,7 @@ import json
 import os
 import subprocess
 
-from recoverytool import disks
+from benchwise.recovery import disks
 
 _SCRIPT = r"""
 [Console]::OutputEncoding = [Text.Encoding]::UTF8

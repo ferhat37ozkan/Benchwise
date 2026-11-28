@@ -21,7 +21,7 @@ from .model import (DAMAGED, FILLED_FROM_TWIN, OK, RECOVERED, REPAIRED, SKIPPED,
 from .signatures import ARCHIVE_EXT as _ARCHIVE_EXT, magic_matches
 from .source import Source, SourceLost
 
-REPORT_DIR = "RecoveryTool-Report"
+REPORT_DIR = "Benchwise-Report"
 IO_CHUNK = 4 * 1024 * 1024
 RESERVE = 64 << 20          # free space that is never used up in the destination
 ANALYZE_STEPS = 3                 # counted steps of the "rebuilding folder structure" phase

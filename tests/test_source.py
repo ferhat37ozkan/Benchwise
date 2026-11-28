@@ -11,7 +11,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from recoverytool.source import Source, SourceLost  # noqa: E402
+from benchwise.recovery.source import Source, SourceLost  # noqa: E402
 
 SIZE = 8 << 20
 

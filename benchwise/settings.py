@@ -10,9 +10,8 @@ _lock = threading.Lock()
 
 
 def folder():
-    path = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "Benchwise")
-    os.makedirs(path, exist_ok=True)
-    return path
+    from benchwise import appdata
+    return appdata.folder()
 
 
 def _path():

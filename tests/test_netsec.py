@@ -12,7 +12,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from recoverytool import i18n  # noqa: E402
+from benchwise.recovery import i18n  # noqa: E402
 from benchwise.netscan import security  # noqa: E402
 
 TODAY = datetime.date(2026, 11, 23)

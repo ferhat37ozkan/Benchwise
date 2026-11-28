@@ -3,7 +3,7 @@
 Part 1 needs nothing: partition tables are built in a temporary file.
 
 Part 2 needs a disk image that contains at least one filesystem listed in its partition table
-(for example an image of a USB stick).  Point RECOVERYTOOL_TEST_IMAGE at it; without the
+(for example an image of a USB stick).  Point BENCHWISE_TEST_IMAGE at it; without the
 variable part 2 is skipped.  The image is opened read-only and "damaged" only in memory, by
 patching the bytes the reader returns:
 
@@ -25,9 +25,9 @@ import threading
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from recoverytool import allocation  # noqa: E402
-from recoverytool.engine import Engine, Options  # noqa: E402
-from recoverytool.source import Source  # noqa: E402
+from benchwise.recovery import allocation  # noqa: E402
+from benchwise.recovery.engine import Engine, Options  # noqa: E402
+from benchwise.recovery.source import Source  # noqa: E402
 
 MIB = 1 << 20
 
@@ -205,8 +205,8 @@ def test_image(image):
 
 if __name__ == "__main__":
     test_partition_tables()
-    image = os.environ.get("RECOVERYTOOL_TEST_IMAGE")
+    image = os.environ.get("BENCHWISE_TEST_IMAGE")
     if image:
         test_image(image)
     else:
-        print("RECOVERYTOOL_TEST_IMAGE not set: image tests skipped")
+        print("BENCHWISE_TEST_IMAGE not set: image tests skipped")

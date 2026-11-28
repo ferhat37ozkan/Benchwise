@@ -9,10 +9,10 @@ import tkinter as tk
 
 import customtkinter as ctk
 
-from recoverytool import disks as disklist
-from recoverytool.source import Source, SourceLost
+from benchwise.recovery import disks as disklist
+from benchwise.recovery.source import Source, SourceLost
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from .. import ui
 from ..toolkit import ToolView, card, human, note, texts

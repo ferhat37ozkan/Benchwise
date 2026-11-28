@@ -18,7 +18,7 @@ from tkinter import filedialog
 
 import customtkinter as ctk
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from .. import ui
 from ..toolkit import ToolView, card, confirm, human, icon_button, note, texts

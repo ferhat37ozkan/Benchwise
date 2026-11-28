@@ -9,5 +9,5 @@ args = sys.argv[1:]
 if is_window_start(args):
     sys.exit(run_window(args))
 else:
-    from recoverytool.cli import main
+    from benchwise.recovery.cli import main
     sys.exit(main())

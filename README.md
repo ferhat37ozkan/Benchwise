@@ -105,7 +105,7 @@ Windows recognises its filesystem, so a lost or RAW partition is always recovere
   Volume 1 - FAT32 - LABEL\              the recovered tree, exactly as it was
   Volume 1 - FAT32 - LABEL (deleted)\    files that had been deleted earlier, original paths
   Volume 1 - FAT32 - LABEL (orphaned)\   folders whose parent folder no longer exists
-  RecoveryTool-Report\
+  Benchwise-Report\
       report.csv            every file: path, size, date, status, details, SHA-256
       needs-attention.txt   everything that is not OK
       summary.txt
@@ -203,8 +203,8 @@ Setup, the command line, building the exe and cutting a release are covered in
 [BUILDING.md](BUILDING.md) (English and Turkish). The short version:
 
 ```powershell
-git clone https://github.com/ferhat37ozkan/RecoveryTool.git
-cd RecoveryTool
+git clone https://github.com/ferhat37ozkan/Benchwise.git
+cd Benchwise
 py -3.12 -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
 .\.venv\Scripts\python run.py        # from an elevated prompt
@@ -268,11 +268,11 @@ list. Reports from real disks are welcome.
 Nothing is lost. Files are finished one at a time and recorded in the saved scan as they are
 written, so after a crash the scan opens with everything up to that point marked as recovered.
 A scan that did not finish continues from its last checkpoint (taken every 20 seconds) when the
-same disk is scanned again. Scans live in `%LOCALAPPDATA%\RecoveryTool`, never on the disk
+same disk is scanned again. Scans live in `%LOCALAPPDATA%\Benchwise`, never on the disk
 that is being recovered.
 
 If the computer loses power or crashes mid-recovery, the source disk stays write-protected.
-RecoveryTool remembers this (by disk serial number) and offers to remove the protection the next
+Benchwise remembers this (by disk serial number) and offers to remove the protection the next
 time it starts with that disk connected. You can also right-click the disk and choose "Remove
 read-only", run `python -m benchwise --unlock-pending`, or do it by hand in an elevated
 PowerShell: `Set-Disk -Number <n> -IsReadOnly $false`.
@@ -283,7 +283,7 @@ Issues and pull requests are welcome. If recovery fails on your disk, the most u
 the output of `python tests\inspect_image.py <image>` (it prints structure counts, no file
 contents). Please do not attach disk images that contain personal data.
 
-To work on the interface without touching any disk, point `RECOVERYTOOL_FAKE_DISKS` at
+To work on the interface without touching any disk, point `BENCHWISE_FAKE_DISKS` at
 `docs\demo-disks.json`; see [BUILDING.md](BUILDING.md).
 
 ## Passage

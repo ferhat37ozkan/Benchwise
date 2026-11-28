@@ -245,10 +245,10 @@ STRINGS.update({
                      "Windows diski tanıyor ama çevrimdışı tutuyor; bu yüzden birimleri gizli. Bu bir ayardır, hasar "
                      "değildir; çevrimiçi yapmak veriyi değiştirmez."),
     "ts_readonly": ("The disk is write-protected", "Disk yazmaya karşı korumalı"),
-    "ts_readonly_d": ("Nothing can be written to this disk. RecoveryTool sets this during a recovery and removes it "
+    "ts_readonly_d": ("Nothing can be written to this disk. Benchwise sets this during a recovery and removes it "
                       "afterwards; if a run was interrupted it can be left on. Remove it only when you are done "
                       "recovering from this disk.",
-                      "Bu diske hiçbir şey yazılamaz. RecoveryTool kurtarma sırasında bunu açar ve sonunda kaldırır; "
+                      "Bu diske hiçbir şey yazılamaz. Benchwise kurtarma sırasında bunu açar ve sonunda kaldırır; "
                       "işlem yarıda kaldıysa açık kalmış olabilir. Yalnızca bu diskten kurtarma işiniz bittiyse "
                       "kaldırın."),
     "ts_unhealthy": ("Windows reports the disk as {state}", "Windows diski {state} olarak bildiriyor"),
@@ -478,13 +478,13 @@ STRINGS.update({
     "scans_open": ("Open", "Aç"),
     "scans_delete": ("Delete", "Sil"),
     "scans_file": ("Open a scan file", "Tarama dosyası aç"),
-    "scans_type": ("RecoveryTool scans", "RecoveryTool taramaları"),
+    "scans_type": ("Benchwise scans", "Benchwise taramaları"),
     "ask_delete_scan": ("Delete this saved scan? Recovered files are not touched; only the list is removed.",
                         "Bu kayıtlı tarama silinsin mi? Kurtarılan dosyalara dokunulmaz; yalnızca liste silinir."),
     "cli_resume": ("Some files are still waiting. To recover them later without scanning again:\n"
-                   "    recoverytool --resume \"{path}\" --dest <folder>",
+                   "    Benchwise-cli --resume \"{path}\" --dest <folder>",
                    "Bazı dosyalar hâlâ bekliyor. Yeniden taramadan sonra kurtarmak için:\n"
-                   "    recoverytool --resume \"{path}\" --dest <klasör>"),
+                   "    Benchwise-cli --resume \"{path}\" --dest <klasör>"),
     "err_image_missing": ("The image file of this scan is no longer there: {path}",
                           "Bu taramanın imaj dosyası artık yerinde değil: {path}"),
     "err_disk_missing": ("The disk of this scan is not connected: {name} ({size}). Plug it in and try again.",

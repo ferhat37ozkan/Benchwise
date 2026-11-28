@@ -16,7 +16,7 @@ from collections import Counter
 
 import customtkinter as ctk
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from .. import elevate, ui
 from ..toolkit import ToolView, card, kv_grid, note, scroll_body, table, texts

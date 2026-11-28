@@ -10,7 +10,7 @@ import winreg
 
 import customtkinter as ctk
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from .. import ui
 from ..toolkit import ToolView, as_list, card, note, powershell_json, table, texts

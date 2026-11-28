@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import customtkinter as ctk
 
-from recoverytool.i18n import t
+from benchwise.recovery.i18n import t
 
 from .. import ui
 from ..toolkit import ToolView, as_list, card, confirm, note, powershell_json, run_command, scroll_body, table, texts
