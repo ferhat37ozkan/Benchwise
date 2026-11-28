@@ -319,15 +319,31 @@ def tile(name, color_key, size, enabled=True):
     COLORS_CURRENT[0] = color
     img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((0, 0, big - 1, big - 1), radius=big * 0.26, fill=color + (255,))
+    light = _light()
+    if light:
+        COLORS_CURRENT[0] = (0, 0, 0, 0)         # cuts become holes, showing the pastel tile
+    back = tuple(round(c + (255 - c) * 0.86) for c in color) if light else color     # light look: pastel tile
+    d.rounded_rectangle((0, 0, big - 1, big - 1), radius=big * (0.3 if light else 0.26), fill=back + (255,))
     inset = big * 0.2
     pen = _Pen(d, (big - 2 * inset) / GRID)
     layer = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     pen.d = ImageDraw.Draw(layer)
     pen.k = (big - 2 * inset) / GRID
     DRAWINGS.get(name, _info)(pen)
+    if light:                                  # the drawing in the tile's own colour instead of white
+        ink = Image.new("RGBA", layer.size, color + (255,))
+        ink.putalpha(layer.getchannel("A"))
+        layer = ink
     img.alpha_composite(layer, (round(inset), round(inset)))
     return img.resize((size, size), Image.LANCZOS)
+
+
+def _light():
+    try:
+        from .ui import LIGHT
+        return LIGHT
+    except Exception:
+        return False
 
 
 def badge(name, size, color):

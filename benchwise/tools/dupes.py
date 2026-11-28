@@ -185,8 +185,7 @@ class View(ToolView):
         self.choose_btn.pack(side="left")
         ctk.CTkLabel(row, text=t("dp_min"), font=("Segoe UI", 12), text_color=ui.TEXT).pack(side="left", padx=(16, 6))
         self.mins = {"100 KB": 100 << 10, "1 MB": 1 << 20, "10 MB": 10 << 20, "100 MB": 100 << 20}
-        self.min_seg = ctk.CTkSegmentedButton(row, values=list(self.mins), font=("Segoe UI", 11), height=26,
-                                              selected_color=ui.ACCENT, unselected_color=ui.CARD)
+        self.min_seg = ctk.CTkSegmentedButton(row, **ui.SEGMENT, values=list(self.mins), font=("Segoe UI", 11), height=26)
         self.min_seg.set("1 MB")
         self.min_seg.pack(side="left")
         self.stop_btn = ui.button(row, t("dp_stop"), self.stop, 100)

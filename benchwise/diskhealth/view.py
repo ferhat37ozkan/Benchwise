@@ -58,7 +58,7 @@ class DiskHealthView(ctk.CTkFrame):
                         borderwidth=0, font=("Segoe UI", 10))
         style.configure("Health.Treeview.Heading", background=BORDER, foreground=MUTED, relief="flat",
                         font=("Segoe UI", 9, "bold"), padding=(6, 5))
-        style.map("Health.Treeview", background=[("selected", "#22304d")])
+        style.map("Health.Treeview", background=[("selected", ui.SELECT)])
         style.layout("Health.Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
         self.build()
         self.load()
@@ -208,9 +208,8 @@ class DiskHealthView(ctk.CTkFrame):
             ui.button(line1, t("live_turn_on"), lambda: self.ask_live(), 170).pack(side="left", padx=(12, 0))
         ui.button(line2, t("tc_button"), self.open_colors, 130).pack(side="left")
         ctk.CTkLabel(line2, text=t("live_interval"), font=("Segoe UI", 12), text_color=MUTED).pack(side="left", padx=(16, 8))
-        seg = ctk.CTkSegmentedButton(line2, values=[t("live_seconds", n=n) for n in monitor.INTERVALS],
-                                     command=self.set_interval, font=("Segoe UI", 11), height=26,
-                                     selected_color=ui.ACCENT, unselected_color=CARD)
+        seg = ctk.CTkSegmentedButton(line2, **ui.SEGMENT, values=[t("live_seconds", n=n) for n in monitor.INTERVALS],
+                                     command=self.set_interval, font=("Segoe UI", 11), height=26)
         seg.set(t("live_seconds", n=monitor.interval()))
         seg.pack(side="left")
 

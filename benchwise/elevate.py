@@ -30,3 +30,15 @@ def restart_as_admin(open_tool=None, extra=()):
         exe, params, cwd = sys.executable, subprocess.list2cmdline(["-m", "benchwise"] + args), root
     # SW_SHOWNORMAL; ShellExecute returns a value above 32 when the program was started
     return ctypes.windll.shell32.ShellExecuteW(None, "runas", exe, params, cwd, 1) > 32
+
+
+def restart(extra=()):
+    """Start a new copy of Benchwise with the same rights as this one (used to switch the look).
+    True when it was started; this copy then closes and the new one waits for it (``--wait``)."""
+    args = list(extra) + ["--wait"]
+    if getattr(sys, "frozen", False):
+        exe, params, cwd = sys.executable, subprocess.list2cmdline(args), None
+    else:
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        exe, params, cwd = sys.executable, subprocess.list2cmdline(["-m", "benchwise"] + args), root
+    return ctypes.windll.shell32.ShellExecuteW(None, "open", exe, params, cwd, 1) > 32

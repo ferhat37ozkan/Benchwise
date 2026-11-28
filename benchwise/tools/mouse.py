@@ -65,7 +65,7 @@ class View(ToolView):
                                     justify="left")
         self.verdict.pack(anchor="w")
         ui.button(side, t("ms_clear"), self.clear, 110).pack(anchor="w", pady=(8, 0))
-        self.area = tk.Canvas(c, height=300, bg="#0b101a", highlightthickness=1, highlightbackground=ui.BORDER,
+        self.area = tk.Canvas(c, height=300, bg=ui.SUNKEN, highlightthickness=1, highlightbackground=ui.BORDER,
                               cursor="crosshair")
         self.area.pack(fill="x", padx=18, pady=(0, 16))
         for num in BUTTONS:
@@ -98,7 +98,7 @@ class View(ToolView):
 
     def on_move(self, e):
         if self.prev:
-            self.area.create_line(self.prev[0], self.prev[1], e.x, e.y, fill="#3a4a6b", width=2)
+            self.area.create_line(self.prev[0], self.prev[1], e.x, e.y, fill=ui.TRAIL, width=2)
         self.prev = (e.x, e.y)
 
     def refresh(self):

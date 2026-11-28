@@ -128,8 +128,7 @@ class View(ToolView):
         choices = [g for g in (1, 2, 4, 8, 16, 32) if (g << 30) <= usable] or [0.5]
         self.sizes = {("%g GB" % g): int(g * (1 << 30)) for g in choices}
         default = [k for k in self.sizes if self.sizes[k] <= usable * 0.6][-1:] or list(self.sizes)[:1]
-        self.amount = ctk.CTkSegmentedButton(row, values=list(self.sizes), font=("Segoe UI", 11), height=26,
-                                             selected_color=ui.ACCENT, unselected_color=ui.CARD)
+        self.amount = ctk.CTkSegmentedButton(row, **ui.SEGMENT, values=list(self.sizes), font=("Segoe UI", 11), height=26)
         self.amount.set(default[0])
         self.amount.pack(side="left", padx=10)
         ctk.CTkLabel(row, text=t("mt_free", free=human(free), total=human(total)), font=("Segoe UI", 11),

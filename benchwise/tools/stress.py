@@ -112,8 +112,7 @@ class View(ToolView):
         row.pack(fill="x", padx=18, pady=(0, 8))
         ctk.CTkLabel(row, text=t("st_duration"), font=("Segoe UI", 12), text_color=ui.TEXT).pack(side="left")
         self.minutes = {t("st_minutes", n=n): n for n in (1, 5, 10)}
-        self.duration = ctk.CTkSegmentedButton(row, values=list(self.minutes), font=("Segoe UI", 11), height=26,
-                                               selected_color=ui.ACCENT, unselected_color=ui.CARD)
+        self.duration = ctk.CTkSegmentedButton(row, **ui.SEGMENT, values=list(self.minutes), font=("Segoe UI", 11), height=26)
         self.duration.set(list(self.minutes)[0])
         self.duration.pack(side="left", padx=10)
         ctk.CTkLabel(row, text=t("st_threads", n=os.cpu_count()), font=("Segoe UI", 11), text_color=ui.MUTED).pack(side="left")

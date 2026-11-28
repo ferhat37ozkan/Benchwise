@@ -174,12 +174,11 @@ class View(ToolView):
         self.drive_list = drives()
         labels = ["%s  ·  %s" % (r.rstrip("\\"), t("spd_free", free=human(f))) for r, f in self.drive_list]
         self.drive = ctk.CTkOptionMenu(row, values=labels or ["-"], width=200, fg_color=ui.CARD, button_color=ui.BORDER,
-                                       button_hover_color="#33405c", text_color=ui.TEXT)
+                                       button_hover_color=ui.HOVER, text_color=ui.TEXT)
         self.drive.pack(side="left", padx=10)
         ctk.CTkLabel(row, text=t("spd_size"), font=("Segoe UI", 12), text_color=ui.TEXT).pack(side="left", padx=(10, 6))
         self.sizes = {"256 MB": 256 << 20, "1 GB": 1 << 30, "4 GB": 4 << 30}
-        self.size_seg = ctk.CTkSegmentedButton(row, values=list(self.sizes), font=("Segoe UI", 11), height=26,
-                                               selected_color=ui.ACCENT, unselected_color=ui.CARD)
+        self.size_seg = ctk.CTkSegmentedButton(row, **ui.SEGMENT, values=list(self.sizes), font=("Segoe UI", 11), height=26)
         self.size_seg.set("1 GB")
         self.size_seg.pack(side="left")
         self.start_btn = ui.button(row, t("spd_start"), self.start, 110, primary=True)

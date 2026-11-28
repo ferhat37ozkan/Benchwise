@@ -24,10 +24,13 @@ from benchwise.recovery.i18n import t
 from . import APP_NAME, CONTACT, NAME, __version__, art, elevate, settings, strings  # noqa: F401  (strings fills the table)
 from .registry import CATEGORIES, find_tool
 
-from .ui import ACCENT, BG, BORDER, CARD, CARD_HOVER, GOOD, MUTED, TEXT, WARN
+from . import ui
+from .ui import ACCENT, BG, BORDER, CARD, CARD_HOVER, GOOD, HOVER, MUTED, TEXT, WARN
 CARD_W, CARD_H = 250, 210            # category cards
 TOOL_W, TOOL_H = 250, 190            # tool cards
+ROW_W, ROW_H = 372, 96               # light look: wide cards
 GAP = 16
+FEATURED = ("disk.recovery", "disk.health", "network.netdiag")     # light look: the hero card on the home page
 
 
 APP_TRAY_KEY = "benchwise"           # key of the program's own icon next to the clock
@@ -85,20 +88,82 @@ class Card(ctk.CTkFrame):
             self.configure(fg_color=CARD, border_color=BORDER)
 
 
+class RowCard(ctk.CTkFrame):
+    """Light look: a wide white card - pastel icon on the left, name and description, an arrow on the
+    right, small status chips in the top right corner."""
+
+    def __init__(self, master, image, title, desc, command, chips=(), width=ROW_W, height=ROW_H, dim=False):
+        super().__init__(master, width=width, height=height, fg_color=CARD, corner_radius=ui.RADIUS,
+                         border_width=1, border_color=BORDER)
+        self.grid_propagate(False)
+        self.pack_propagate(False)
+        self.command = command
+        ctk.CTkLabel(self, text="", image=image).pack(side="left", padx=(18, 14))
+        ctk.CTkLabel(self, text="›", font=("Segoe UI", 26), text_color=MUTED if dim else ACCENT).pack(
+            side="right", padx=(6, 16))
+        body = ctk.CTkFrame(self, fg_color="transparent")
+        body.pack(side="left", fill="both", expand=True, pady=(16, 10))
+        head = ctk.CTkFrame(body, fg_color="transparent")
+        head.pack(fill="x")
+        ctk.CTkLabel(head, text=title, font=("Segoe UI Semibold", 15), text_color=MUTED if dim else TEXT,
+                     anchor="w").pack(side="left")
+        for text, color, icon in chips:
+            ctk.CTkLabel(head, text=(" " + text if text else "") if icon else text, image=icon, compound="left",
+                         font=("Segoe UI Semibold", 10), text_color=color, fg_color=ui.tint(color, 0.88),
+                         corner_radius=10, height=20, padx=8).pack(side="right", padx=(6, 0))
+        self.desc = ctk.CTkLabel(body, text=desc, font=("Segoe UI", 11), text_color=MUTED, anchor="nw",
+                                 justify="left", wraplength=width - 128)
+        self.desc.pack(fill="both", expand=True, pady=(2, 0))
+        self._bind_all(self)
+
+    def set_width(self, width):
+        self.configure(width=width)
+        self.desc.configure(wraplength=width - 128)
+
+    _bind_all, _leave = Card._bind_all, Card._leave
+
+
 class CardGrid(ctk.CTkScrollableFrame):
     """Cards in as many columns as the width allows."""
 
     def __init__(self, master, card_width):
-        super().__init__(master, fg_color=BG, scrollbar_button_color=BORDER, scrollbar_button_hover_color="#33405c")
+        super().__init__(master, fg_color=BG, scrollbar_button_color=BORDER, scrollbar_button_hover_color=HOVER)
         self.card_width, self.cards, self.cols = card_width, [], 0
+        self._header = self._cards_frame = None
         self._parent_canvas.bind("<Configure>", lambda e: self.layout(), add="+")
+
+    # Light look: something full-width (the hero card) above the cards, scrolling with them.  Cards are
+    # then created in ``cards_frame``; without these the cards sit directly in the grid (dark look).
+    @property
+    def header(self):
+        if self._header is None:
+            self._header = ctk.CTkFrame(self, fg_color="transparent")
+            self._header.pack(fill="x", padx=(0, GAP + 8))
+            self.cards_frame
+        return self._header
+
+    @property
+    def cards_frame(self):
+        if self._cards_frame is None:
+            self._cards_frame = ctk.CTkFrame(self, fg_color="transparent")
+            self._cards_frame.pack(fill="both", expand=True)
+        return self._cards_frame
 
     def add(self, card):
         self.cards.append(card)
 
     def layout(self):
-        cols = max(1, (self._parent_canvas.winfo_width() - 8) // (self.card_width + GAP))
-        if cols == self.cols:
+        k = ctk.ScalingTracker.get_widget_scaling(self)
+        avail = (self._parent_canvas.winfo_width() - 8) / k            # in unscaled units, like card_width
+        cols = max(1, int(avail // (self.card_width + GAP)))
+        if self._cards_frame is not None:          # light look: the cards grow to fill the row
+            width = max(self.card_width, int(avail // cols - GAP))
+            if (cols, width) == (self.cols, getattr(self, "_width", None)):
+                return
+            self._width = width
+            for c in self.cards:
+                c.set_width(width)
+        elif cols == self.cols:
             return
         self.cols = cols
         for i, c in enumerate(self.cards):
@@ -227,6 +292,8 @@ class Shell(ctk.CTk):
         self.crumbs = ctk.CTkFrame(bar, fg_color=BG, height=30)
         self.crumbs.pack(side="left", padx=(14, 0), pady=(4, 0))
         top = dict(height=28, fg_color=CARD, hover_color=BORDER, border_width=1, border_color=BORDER, text_color=TEXT)
+        if ui.LIGHT:
+            top.update(height=34, corner_radius=17, hover_color=HOVER, font=("Segoe UI Semibold", 12))
         ctk.CTkButton(bar, text=t("lang"), width=84, command=self.switch_language, **top).pack(side="right")
         ctk.CTkButton(bar, text=t("st_name"), width=84, command=self.settings_dialog, **top).pack(
             side="right", padx=(0, 8))
@@ -333,9 +400,100 @@ class Shell(ctk.CTk):
         return page
 
     # -- pages ----------------------------------------------------------------------------------
+    # -- light look: category tabs, hero card, wide cards ------------------------------------------
+    def chip_row(self, parent, current=None):
+        """One rounded tab per category; the current one is filled.  On the home page "All" is."""
+        row = ctk.CTkFrame(parent, fg_color="transparent")
+        row.pack(fill="x", pady=(0, 14))
+
+        def chip(text, image, command, on):
+            ctk.CTkButton(row, text=text, image=image, compound="left", command=command, height=36,
+                          corner_radius=12, font=("Segoe UI Semibold", 12), border_width=1,
+                          fg_color=ACCENT if on else CARD, hover_color=ui.ACCENT_HOVER if on else HOVER,
+                          border_color=ACCENT if on else BORDER, text_color="#ffffff" if on else TEXT,
+                          width=0).pack(side="left", padx=(0, 8))
+        chip(t("bw_all"), None, self.go_home, current is None)
+        for cat in CATEGORIES:
+            chip(t(cat.key), self.image(cat.icon, cat.id, 20), lambda c=cat: self.open_category(c), cat is current)
+        return row
+
+    def hero(self, parent):
+        """Top of the home page: the most used tool as a big card, the next two stacked on its right."""
+        main, *others = [find_tool(i) for i in FEATURED]
+        cat, tool = main
+        wrap = ctk.CTkFrame(parent, fg_color="transparent")
+        wrap.pack(fill="x", pady=(0, GAP))
+        side = ctk.CTkFrame(wrap, fg_color="transparent", width=ROW_W)
+        side.pack(side="right", fill="y", padx=(GAP, 0))
+        for i, (c, x) in enumerate(others):
+            card = RowCard(side, self.image(x.icon, c.id, 48), t(x.key), t(x.key + "_d"),
+                           lambda c=c, x=x: self.open_tool(c, x), width=ROW_W, height=98)
+            card.pack(pady=(0, GAP) if i == 0 else 0)
+        box = ctk.CTkFrame(wrap, fg_color=CARD, corner_radius=ui.RADIUS + 2, border_width=1, border_color=BORDER,
+                           height=98 * 2 + GAP)
+        box.pack(side="left", fill="both", expand=True)
+        box.pack_propagate(False)
+        ctk.CTkLabel(box, text="", image=self.image(tool.icon, cat.id, 112)).pack(side="left", padx=(30, 26))
+        text = ctk.CTkFrame(box, fg_color="transparent")
+        text.pack(side="left", fill="both", expand=True, pady=24)
+        ctk.CTkLabel(text, text=t("bw_featured"), font=("Segoe UI Semibold", 10), text_color=ACCENT,
+                     fg_color=ui.tint(ACCENT, 0.9), corner_radius=10, height=20, padx=10).pack(anchor="w")
+        ctk.CTkLabel(text, text=t(tool.key), font=("Segoe UI Semibold", 22), text_color=TEXT, anchor="w").pack(
+            fill="x", pady=(6, 0))
+        ctk.CTkLabel(text, text=t(tool.key + "_d"), font=("Segoe UI", 12), text_color=MUTED, anchor="w",
+                     justify="left", wraplength=380).pack(fill="x", pady=(2, 12))
+        buttons = ctk.CTkFrame(text, fg_color="transparent")
+        buttons.pack(anchor="w")
+        ctk.CTkButton(buttons, text=t("bw_open") + "  →", command=lambda: self.open_tool(cat, tool), height=38,
+                      width=120, corner_radius=19, fg_color=ACCENT, hover_color=ui.ACCENT_HOVER,
+                      font=("Segoe UI Semibold", 13)).pack(side="left", padx=(0, 10))
+        ctk.CTkButton(buttons, text=t(cat.key), image=self.image(cat.icon, cat.id, 20), compound="left",
+                      command=lambda: self.open_category(cat), height=38, width=0, corner_radius=19,
+                      fg_color=CARD, hover_color=ui.tint(ACCENT, 0.92), border_width=1,
+                      border_color=ui.tint(ACCENT, 0.6), text_color=ACCENT,
+                      font=("Segoe UI Semibold", 12)).pack(side="left")
+        return wrap
+
+    def home_page_light(self):
+        page = self.pages["home"] = self.place_page(ctk.CTkFrame(self.body, fg_color=BG))
+        ctk.CTkLabel(page, text=t("bw_tagline"), font=("Segoe UI", 13), text_color=MUTED, anchor="w").pack(
+            fill="x", pady=(0, 12))
+        self.chip_row(page)
+        grid = CardGrid(page, ROW_W)
+        grid.pack(fill="both", expand=True)
+        self.hero(grid.header)
+        for cat in CATEGORIES:
+            ready = sum(tool.ready for tool in cat.tools)
+            chips = [("%d/%d" % (ready, len(cat.tools)), GOOD if ready == len(cat.tools) else WARN, None)] if ready \
+                else [(t("bw_soon"), MUTED, None)]
+            grid.add(RowCard(grid.cards_frame, self.image(cat.icon, cat.id, 56), t(cat.key), t(cat.key + "_d"),
+                             lambda c=cat: self.open_category(c), chips=chips, dim=not ready))
+        return page
+
+    def category_page_light(self, cat, page):
+        self.chip_row(page, cat)
+        line = t(cat.key + "_d")
+        if not self.admin and any(tool.admin for tool in cat.tools):
+            line += "   ·   " + t("bw_admin_tip")
+        ctk.CTkLabel(page, text=line, font=("Segoe UI", 12), text_color=MUTED, anchor="w").pack(fill="x", pady=(0, 12))
+        grid = CardGrid(page, ROW_W)
+        grid.pack(fill="both", expand=True)
+        for tool in cat.tools:
+            chips = []
+            if not tool.ready:
+                chips.append((t("bw_soon"), MUTED, None))
+            if tool.admin and not self.admin:
+                chips.append((t("bw_admin_badge"), WARN, self.shield()))
+            grid.add(RowCard(grid.cards_frame, self.image(tool.icon, cat.id, 52, tool.ready), t(tool.key),
+                             t(tool.key + "_d"), lambda c=cat, x=tool: self.open_tool(c, x), chips=chips,
+                             dim=not tool.ready))
+        return page
+
     def home_page(self):
         if "home" in self.pages:
             return self.pages["home"]
+        if ui.LIGHT:
+            return self.home_page_light()
         page = self.pages["home"] = self.place_page(ctk.CTkFrame(self.body, fg_color=BG))
         ctk.CTkLabel(page, text=t("bw_tagline"), font=("Segoe UI", 13), text_color=MUTED, anchor="w").pack(
             fill="x", pady=(0, 14))
@@ -357,6 +515,8 @@ class Shell(ctk.CTk):
         page = self.pages[key] = self.place_page(ctk.CTkFrame(self.body, fg_color=BG))
         if self.page[0] != "category" or self.page[1] is not cat:
             page.lower()            # built in the background: behind the page on screen before it is filled
+        if ui.LIGHT:
+            return self.category_page_light(cat, page)
         ctk.CTkLabel(page, text=t(cat.key + "_d"), font=("Segoe UI", 13), text_color=MUTED, anchor="w").pack(
             fill="x", pady=(0, 4))
         if not self.admin and any(tool.admin for tool in cat.tools):
@@ -421,7 +581,8 @@ class Shell(ctk.CTk):
     # benchwise.livemode) starts Benchwise elevated without a UAC prompt, also after a restart.
     # Changing it needs administrator rights, so a standard copy hands it to an elevated one.
     def build_admin(self, bar):
-        pill = ctk.CTkFrame(bar, fg_color=CARD, corner_radius=8, border_width=1, border_color=BORDER, height=28)
+        pill = ctk.CTkFrame(bar, fg_color=CARD, corner_radius=17 if ui.LIGHT else 8, border_width=1,
+                            border_color=BORDER, height=34 if ui.LIGHT else 28)
         pill.pack(side="right", padx=(0, 8))
         ctk.CTkLabel(pill, text="", image=self.shield(GOOD if self.admin else MUTED)).pack(side="left", padx=(10, 4))
         name = ctk.CTkLabel(pill, text=t("am_name"), font=("Segoe UI Semibold", 12), text_color=TEXT, cursor="hand2")
@@ -431,6 +592,7 @@ class Shell(ctk.CTk):
         self.admin_status.pack(side="left", padx=(0, 4))
         self.admin_var = tk.BooleanVar(value=False)
         self.admin_switch = ctk.CTkSwitch(pill, text="", width=40, switch_width=36, switch_height=18,
+            **ui.SWITCH,
                                           variable=self.admin_var, progress_color=GOOD,
                                           command=lambda: self.admin_toggle(self.admin_var.get()))
         self.admin_switch.pack(side="left", padx=(0, 6))
@@ -443,6 +605,7 @@ class Shell(ctk.CTk):
             return
         on = livemode.enabled()
         self.admin_var.set(on)
+        ui.switch_ring(self.admin_switch, on)
         if on:
             text, color = t("am_always"), GOOD
         elif self.admin:
@@ -488,7 +651,8 @@ class Shell(ctk.CTk):
     # -- Passage (Geçit) --------------------------------------------------------------------------
     def build_passage(self, bar):
         """Top right: the Passage switch.  The name opens a short explanation."""
-        pill = ctk.CTkFrame(bar, fg_color=CARD, corner_radius=8, border_width=1, border_color=BORDER, height=28)
+        pill = ctk.CTkFrame(bar, fg_color=CARD, corner_radius=17 if ui.LIGHT else 8, border_width=1,
+                            border_color=BORDER, height=34 if ui.LIGHT else 28)
         pill.pack(side="right", padx=(0, 8))
         name = ctk.CTkLabel(pill, text=t("ps_name"), font=("Segoe UI Semibold", 12), text_color=TEXT, cursor="hand2")
         name.pack(side="left", padx=(12, 6))
@@ -497,6 +661,7 @@ class Shell(ctk.CTk):
         self.passage_status.pack(side="left", padx=(0, 4))
         self.passage_var = tk.BooleanVar(value=self.passage_on)
         self.passage_switch = ctk.CTkSwitch(pill, text="", width=40, switch_width=36, switch_height=18,
+            **ui.SWITCH,
                                             variable=self.passage_var, progress_color=GOOD,
                                             command=lambda: self.passage_toggle(self.passage_var.get()))
         self.passage_switch.pack(side="left", padx=(0, 6))
@@ -506,6 +671,7 @@ class Shell(ctk.CTk):
         if not getattr(self, "passage_status", None) or not self.passage_status.winfo_exists():
             return
         self.passage_var.set(self.passage_on)
+        ui.switch_ring(self.passage_switch, self.passage_on)
         if self.passage_busy:
             self.passage_status.configure(text=text or t("ps_busy"), text_color=WARN)
             self.passage_switch.configure(state="disabled")
@@ -722,6 +888,28 @@ class Shell(ctk.CTk):
         box = ctk.CTkFrame(win, fg_color=BG)
         box.pack(fill="both", expand=True, padx=22, pady=18)
         ctk.CTkLabel(box, text=t("st_name"), font=("Segoe UI Semibold", 20), text_color=TEXT, anchor="w").pack(fill="x")
+        look = ctk.CTkFrame(box, fg_color="transparent")
+        look.pack(fill="x", pady=(14, 0))
+        ctk.CTkLabel(look, text=t("st_look"), font=("Segoe UI Semibold", 12), text_color=TEXT).pack(side="left")
+        def look_changed(theme):
+            if theme == ui.THEME:
+                return
+            if self.busy_views():
+                return messagebox.showinfo(t("st_name"), t("st_look_busy"), parent=win)
+            settings.put("theme", theme)
+            from . import instance
+            instance.release()
+            if elevate.restart(["--open=" + self.page[2].id] if self.page[0] == "tool" else []):
+                self.close_now()
+        for theme in ("dark", "light"):
+            on = theme == ui.THEME
+            ctk.CTkButton(look, text=t("st_" + theme), command=lambda x=theme: look_changed(x), height=30, width=80,
+                          corner_radius=15 if ui.LIGHT else 6, border_width=1, font=("Segoe UI Semibold", 12),
+                          fg_color=ACCENT if on else CARD, hover_color=ui.ACCENT_HOVER if on else HOVER,
+                          border_color=ACCENT if on else BORDER, text_color="#ffffff" if on else TEXT).pack(
+                side="left", padx=(12 if theme == "dark" else 6, 0))
+        ctk.CTkLabel(box, text=t("st_look_restart"), font=("Segoe UI", 11), text_color=MUTED, anchor="w").pack(
+            fill="x", pady=(4, 0))
         upd = tk.BooleanVar(value=settings.get("update_check", True) is not False)
         ctk.CTkCheckBox(box, text=t("st_update"), variable=upd,
                         command=lambda: settings.put("update_check", bool(upd.get())),
@@ -910,5 +1098,5 @@ def _icon_exe():
 def main(open_tool=None, hidden=False, admin_mode=None):
     forced = os.environ.get("BENCHWISE_LANG")          # "en" or "tr" overrides the Windows language
     i18n.set_language(forced) if forced else i18n.detect()
-    ctk.set_appearance_mode("dark")
+    ctk.set_appearance_mode("light" if ui.LIGHT else "dark")
     Shell(open_tool, hidden=hidden, admin_mode=admin_mode).mainloop()

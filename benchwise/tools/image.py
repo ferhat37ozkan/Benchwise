@@ -334,7 +334,7 @@ class View(ToolView):
         label = dict(font=("Segoe UI", 12), text_color=ui.TEXT, anchor="w")
         ctk.CTkLabel(grid, text=t("im_source"), **label).grid(row=0, column=0, sticky="w", padx=(0, 12), pady=4)
         self.choice = ctk.CTkOptionMenu(grid, values=["…"], fg_color=ui.CARD, button_color=ui.BORDER, dynamic_resizing=False,
-                                        button_hover_color="#33405c", text_color=ui.TEXT, command=lambda _: self.source_changed())
+                                        button_hover_color=ui.HOVER, text_color=ui.TEXT, command=lambda _: self.source_changed())
         self.choice.grid(row=0, column=1, sticky="ew", pady=4)
         ui.button(grid, t("im_refresh"), self.reload_disks, 100).grid(row=0, column=2, padx=(8, 0), pady=4)
         ctk.CTkLabel(grid, text=t("im_folder"), **label).grid(row=1, column=0, sticky="w", padx=(0, 12), pady=4)
@@ -631,7 +631,7 @@ class View(ToolView):
             var = self.letter_vars[path]
             values = [x + ":" for x in self.free_for(image)]
             menu = ctk.CTkOptionMenu(right, values=values or [t("im_no_letter")], width=72, fg_color=ui.CARD,
-                                     button_color=ui.BORDER, button_hover_color="#33405c", text_color=ui.TEXT,
+                                     button_color=ui.BORDER, button_hover_color=ui.HOVER, text_color=ui.TEXT,
                                      command=lambda v, p=path: self.pick_letter(p, v))
             menu.set((var.get() + ":") if var.get() else t("im_no_letter"))
             b = ui.button(right, t("im_mount"), lambda: self.do_mount(image), 90, primary=True)

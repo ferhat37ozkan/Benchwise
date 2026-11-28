@@ -633,7 +633,7 @@ class AdapterCard(ctk.CTkFrame):
     def refresh(self):
         a, st = self.a, self.view.state.get(self.a["index"], {})
         up = a.get("status") == "Up"
-        self.state.configure(text=tr("nx_st_", a.get("status")), fg_color="#173d2e" if up else BORDER,
+        self.state.configure(text=tr("nx_st_", a.get("status")), fg_color=ui.GOOD_TINT if up else BORDER,
                              text_color=ui.GOOD if up else MUTED)
         cfg = a.get("config") or {}
         lines = []

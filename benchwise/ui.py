@@ -1,13 +1,99 @@
-"""Colours and small building blocks shared by the Benchwise window and its tools."""
+"""Colours and small building blocks shared by the Benchwise window and its tools.
+
+Two looks: "dark" (the original) and "light" (white cards on a pale blue-grey page, pastel icon
+tiles, pill buttons).  The choice is read from the settings once, when this module is first
+imported, because every module takes its colours from here at import time; changing it in
+Settings restarts the program.  Every colour a tool uses must come from this module.
+"""
 
 from __future__ import annotations
 
 import customtkinter as ctk
 
-BG, CARD, CARD_HOVER, BORDER = "#0f1420", "#182033", "#1d2740", "#263149"
-TEXT, MUTED, ACCENT, ACCENT_HOVER = "#e8ecf4", "#8b96ad", "#2f7cf6", "#2467d3"
-GOOD, WARN, BAD = "#3ecf8e", "#f5b84b", "#f26d6d"
+
+def _theme():
+    try:
+        from . import settings
+        return "light" if settings.get("theme") == "light" else "dark"
+    except Exception:
+        return "dark"
+
+
+THEME = _theme()
+LIGHT = THEME == "light"
+
+_PALETTES = {
+    "dark": dict(
+        BG="#0f1420", CARD="#182033", CARD_HOVER="#1d2740", BORDER="#263149",
+        TEXT="#e8ecf4", MUTED="#8b96ad", ACCENT="#2f7cf6", ACCENT_HOVER="#2467d3",
+        GOOD="#3ecf8e", WARN="#f5b84b", BAD="#f26d6d",
+        HOVER="#33405c",        # hover of neutral buttons, scrollbar thumbs
+        SELECT="#22304d",       # selected row in tables
+        SUNKEN="#0b101a",       # drawing areas (mouse test)
+        KEY="#222c42",          # empty cells: keyboard keys, surface map
+        FAINT="#5b657a",        # disabled text, empty-graph text
+        GOOD_DIM="#1f7a4a",     # done / fast cells
+        GOOD_TINT="#173d2e",    # background of a green status chip
+        ON_GOOD="#06210f",      # text on a green button
+        GRAPH_FILL="#1b3358",   # area under a line graph
+        TRAIL="#3a4a6b",        # mouse trail
+        HEAD="#ffffff",         # bold head lines in logs
+        CHIP="#0f1420",         # background of small badges on cards
+        SHIMMER=((0x1f, 0x27, 0x3a), (0x33, 0x40, 0x5e)),
+    ),
+    "light": dict(
+        BG="#f3f6fb", CARD="#ffffff", CARD_HOVER="#f7faff", BORDER="#e2e8f0",
+        TEXT="#1b2536", MUTED="#6b778c", ACCENT="#1e88e5", ACCENT_HOVER="#1873c4",
+        GOOD="#16a34a", WARN="#d97706", BAD="#e5484d",
+        HOVER="#e8eef6",
+        SELECT="#e3effd",
+        SUNKEN="#f6f8fc",
+        KEY="#edf1f7",
+        FAINT="#a0aabb",
+        GOOD_DIM="#86d9a8",
+        GOOD_TINT="#e3f6ea",
+        ON_GOOD="#ffffff",
+        GRAPH_FILL="#dbeafe",
+        TRAIL="#9db6dc",
+        HEAD="#1b2536",
+        CHIP="#eef3fa",
+        SHIMMER=((0xe9, 0xee, 0xf5), (0xf7, 0xf9, 0xfc)),
+    ),
+}
+_P = _PALETTES[THEME]
+BG, CARD, CARD_HOVER, BORDER = _P["BG"], _P["CARD"], _P["CARD_HOVER"], _P["BORDER"]
+TEXT, MUTED, ACCENT, ACCENT_HOVER = _P["TEXT"], _P["MUTED"], _P["ACCENT"], _P["ACCENT_HOVER"]
+GOOD, WARN, BAD = _P["GOOD"], _P["WARN"], _P["BAD"]
+HOVER, SELECT, SUNKEN, KEY, FAINT = _P["HOVER"], _P["SELECT"], _P["SUNKEN"], _P["KEY"], _P["FAINT"]
+GOOD_DIM, GOOD_TINT, ON_GOOD, GRAPH_FILL = _P["GOOD_DIM"], _P["GOOD_TINT"], _P["ON_GOOD"], _P["GRAPH_FILL"]
+TRAIL, HEAD, CHIP = _P["TRAIL"], _P["HEAD"], _P["CHIP"]
 LEVEL = {"good": GOOD, "warning": WARN, "bad": BAD, "unknown": MUTED, "info": ACCENT}
+RADIUS = 14 if LIGHT else 12            # cards
+BTN_RADIUS = 18 if LIGHT else 6         # light: pill buttons
+SWITCH = dict(fg_color="#c4cedb", button_color="#ffffff", button_hover_color="#f1f5fb", border_width=2,
+              border_color="#c4cedb") if LIGHT else {}
+
+
+# neutral (secondary) buttons drawn by hand: grey blocks in the dark look, white outlined pills in the light one
+NEUTRAL = (dict(fg_color=CARD, hover_color=HOVER, border_width=1, border_color=BORDER, corner_radius=BTN_RADIUS)
+           if LIGHT else dict(fg_color=BORDER, hover_color=HOVER))
+# segmented buttons share one text colour for every segment, so the light look keeps white text on a mid grey
+SEGMENT = (dict(fg_color="#aab5c6", unselected_color="#aab5c6", unselected_hover_color="#98a4b7",
+                selected_color=ACCENT, selected_hover_color=ACCENT_HOVER, text_color="#ffffff") if LIGHT
+           else dict(selected_color=ACCENT, unselected_color=CARD))
+
+
+def switch_ring(switch, on):
+    """Light look: the ring around a switch follows its track colour (grey off, green on)."""
+    if LIGHT:
+        switch.configure(border_color=GOOD if on else SWITCH["border_color"])
+
+
+def tint(color, amount=0.88, base="#ffffff"):
+    """``color`` mixed with ``base`` (white by default): the pastel background of an icon or chip."""
+    a = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(base[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02x%02x%02x" % tuple(round(x + (y - x) * amount) for x, y in zip(a, b))
 
 
 def _fast_scrollbars():
@@ -46,7 +132,7 @@ _fast_scrollbars()
 # A light wave runs across them from left to right, as on web pages: every bar takes its shade from a
 # sine wave of time and of its x position on screen, redrawn ~30 times a second.  The bars are plain Tk
 # frames, so a frame costs one colour change per bar, and only for bars whose shade actually moved.
-GHOST_BASE, GHOST_LIGHT = (0x1f, 0x27, 0x3a), (0x33, 0x40, 0x5e)
+GHOST_BASE, GHOST_LIGHT = _P["SHIMMER"]
 SHIMMER_PERIOD = 1.5          # seconds for one wave to pass a point
 SHIMMER_WAVE = 700            # wave length on screen, in pixels
 _STEPS = 24
@@ -122,7 +208,7 @@ def ghost_card(parent, rows=4, title=True, **pack):
 
 
 def card(parent, title=None, **kw):
-    frame = ctk.CTkFrame(parent, fg_color=CARD, corner_radius=12, border_width=1, border_color=BORDER, **kw)
+    frame = ctk.CTkFrame(parent, fg_color=CARD, corner_radius=RADIUS, border_width=1, border_color=BORDER, **kw)
     if title:
         ctk.CTkLabel(frame, text=title, font=("Segoe UI Semibold", 14), text_color=TEXT, anchor="w").pack(
             fill="x", padx=18, pady=(12, 6))
@@ -132,9 +218,11 @@ def card(parent, title=None, **kw):
 def button(parent, text, command, width=110, primary=False, **kw):
     if primary:
         return ctk.CTkButton(parent, text=text, command=command, width=width, height=34, fg_color=ACCENT,
-                             hover_color=ACCENT_HOVER, font=("Segoe UI Semibold", 12), **kw)
+                             hover_color=ACCENT_HOVER, font=("Segoe UI Semibold", 12),
+                             corner_radius=BTN_RADIUS, **kw)
     return ctk.CTkButton(parent, text=text, command=command, width=width, height=30, fg_color=CARD,
-                         hover_color=BORDER, border_width=1, border_color=BORDER, text_color=TEXT, **kw)
+                         hover_color=HOVER if LIGHT else BORDER, border_width=1, border_color=BORDER, text_color=TEXT,
+                         corner_radius=BTN_RADIUS, **kw)
 
 
 def tool_header(parent, title, subtitle=None):

@@ -107,7 +107,7 @@ class View(ToolView):
         row.pack(fill="x", padx=18, pady=(0, 10))
         ctk.CTkLabel(row, text=t("er_disk"), font=("Segoe UI", 12), text_color=ui.TEXT).pack(side="left")
         self.choice = ctk.CTkOptionMenu(row, values=["…"], width=420, fg_color=ui.CARD, button_color=ui.BORDER,
-                                        button_hover_color="#33405c", text_color=ui.TEXT, command=lambda _: self.show())
+                                        button_hover_color=ui.HOVER, text_color=ui.TEXT, command=lambda _: self.show())
         self.choice.pack(side="left", padx=10)
         self.sample_btn = ui.button(row, t("er_sample"), self.do_sample, 170)
         self.sample_btn.pack(side="left", padx=(8, 0))

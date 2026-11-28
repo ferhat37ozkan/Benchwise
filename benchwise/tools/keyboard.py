@@ -97,7 +97,7 @@ class View(ToolView):
                 label, kid, units = key
                 w = units * U - GAP
                 if kid is not None:
-                    rect = self.canvas.create_rectangle(x, y, x + w, y + U - GAP, fill="#222c42", outline="#33405c",
+                    rect = self.canvas.create_rectangle(x, y, x + w, y + U - GAP, fill=ui.KEY, outline=ui.HOVER,
                                                         width=1)
                     text = self.canvas.create_text(x + w / 2, y + (U - GAP) / 2, text=label, fill=ui.TEXT,
                                                    font=("Segoe UI", 9 if len(label) > 3 else 10))
@@ -118,7 +118,7 @@ class View(ToolView):
         if kid not in self.keys:
             return
         rect, text = self.keys[kid]
-        fill = ui.ACCENT if kid in self.down else ("#1f7a4a" if kid in self.done else "#222c42")
+        fill = ui.ACCENT if kid in self.down else (ui.GOOD_DIM if kid in self.done else ui.KEY)
         self.canvas.itemconfigure(rect, fill=fill)
 
     def on_key(self, e):

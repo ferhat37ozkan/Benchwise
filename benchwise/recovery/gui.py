@@ -29,9 +29,9 @@ from .engine import RESERVE, Options, RecoveryError, format_duration, interrupte
 from .i18n import t
 from .model import Cancelled, Control, filetime_to_text, human_size
 
-BG, CARD, BORDER = "#0f1420", "#182033", "#263149"
-TEXT, MUTED, ACCENT, ACCENT_HOVER = "#e8ecf4", "#8b96ad", "#2f7cf6", "#2467d3"
-GOOD, WARN, BAD = "#3ecf8e", "#f5b84b", "#f26d6d"
+from benchwise import ui  # noqa: E402
+from benchwise.ui import (ACCENT, ACCENT_HOVER, BAD, BG, BORDER, CARD, FAINT, GOOD, GRAPH_FILL,  # noqa: E402
+                          HEAD, HOVER, MUTED, ON_GOOD, SELECT, TEXT, WARN)
 LEVEL_COLOR = {"ok": GOOD, "info": ACCENT, "warning": WARN, "error": BAD}
 PANEL_WIDTH = 330
 ROW_LIMIT = 3000            # rows shown per folder; the rest is reached with the search box
@@ -135,7 +135,7 @@ class RecoveryView(ctk.CTkFrame):
                     borderwidth=0, font=("Segoe UI", 10))
         s.configure("Files.Treeview.Heading", background=BORDER, foreground=MUTED, relief="flat",
                     font=("Segoe UI", 9, "bold"), padding=(8, 6))
-        s.map("Files.Treeview", background=[("selected", "#22304d")], foreground=[("selected", "#ffffff")])
+        s.map("Files.Treeview", background=[("selected", SELECT)], foreground=[("selected", HEAD)])
         s.map("Files.Treeview.Heading", background=[("active", BORDER)])
         s.layout("Files.Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
 
@@ -146,7 +146,7 @@ class RecoveryView(ctk.CTkFrame):
         return frame
 
     def small_button(self, parent, text, command, width=100):
-        return ctk.CTkButton(parent, text=text, width=width, height=28, fg_color=BORDER, hover_color="#33405c",
+        return ctk.CTkButton(parent, text=text, width=width, height=28, **ui.NEUTRAL,
                              text_color=TEXT, command=command)
 
     def plain_button(self, parent, text, command, width=110):
@@ -200,7 +200,7 @@ class RecoveryView(ctk.CTkFrame):
             self.tree.heading(col, text=t("col_" + col), anchor="w")
             self.tree.column(col, width=width, stretch=bool(stretch), anchor="w")
         scroll = ctk.CTkScrollbar(holder, command=self.tree.yview, fg_color=CARD, button_color=BORDER,
-                                  button_hover_color="#33405c", width=12)
+                                  button_hover_color=HOVER, width=12)
         self.tree.configure(yscrollcommand=scroll.set)
         scroll.pack(side="right", fill="y")
         self.tree.pack(side="left", fill="both", expand=True)
@@ -219,7 +219,7 @@ class RecoveryView(ctk.CTkFrame):
         self.dest_entry = ctk.CTkEntry(row, textvariable=self.dest, height=34, fg_color=BG, border_color=BORDER,
                                        text_color=TEXT, placeholder_text=t("dest_placeholder"))
         self.dest_entry.pack(side="left", fill="x", expand=True)
-        self.browse_btn = ctk.CTkButton(row, text=t("browse"), width=100, height=34, fg_color=BORDER, hover_color="#33405c",
+        self.browse_btn = ctk.CTkButton(row, text=t("browse"), width=100, height=34, **ui.NEUTRAL,
                                         text_color=TEXT, command=self.pick_dest)
         self.browse_btn.pack(side="left", padx=(8, 0))
         grid = ctk.CTkFrame(c2, fg_color=CARD)      # options, in the same card to keep the window short
@@ -260,7 +260,7 @@ class RecoveryView(ctk.CTkFrame):
             self.rtree.heading(col, text=t("col_" + col), anchor="w")
             self.rtree.column(col, width=width, stretch=False, anchor="w")
         scroll = ctk.CTkScrollbar(holder, command=self.rtree.yview, fg_color=CARD, button_color=BORDER,
-                                  button_hover_color="#33405c", width=12)
+                                  button_hover_color=HOVER, width=12)
         self.rtree.configure(yscrollcommand=scroll.set)
         scroll.pack(side="right", fill="y")
         self.rtree.pack(side="left", fill="both", expand=True)
@@ -275,8 +275,8 @@ class RecoveryView(ctk.CTkFrame):
         self.dest_entry2 = ctk.CTkEntry(row, textvariable=self.dest, height=32, fg_color=BG, border_color=BORDER,
                                         text_color=TEXT, placeholder_text=t("dest_placeholder"))
         self.dest_entry2.pack(side="left", fill="x", expand=True)
-        self.browse_btn2 = ctk.CTkButton(row, text=t("browse"), width=100, height=32, fg_color=BORDER,
-                                         hover_color="#33405c", text_color=TEXT, command=self.pick_dest)
+        self.browse_btn2 = ctk.CTkButton(row, text=t("browse"), width=100, height=32, **ui.NEUTRAL,
+                                         text_color=TEXT, command=self.pick_dest)
         self.browse_btn2.pack(side="left", padx=(8, 0))
         self.sel_label = ctk.CTkLabel(c3, text=" ", font=("Segoe UI Semibold", 12), text_color=TEXT, anchor="w")
         self.fit_label = ctk.CTkLabel(c3, text=" ", font=("Segoe UI", 11), text_color=MUTED, anchor="w", justify="left")
@@ -302,8 +302,8 @@ class RecoveryView(ctk.CTkFrame):
         self.cancel_btn = self.plain_button(run, t("stop"), self.request_cancel, 100)
         self.cancel_btn.pack(side="left", padx=(10, 0))
         self.back_btn = self.plain_button(run, t("new_scan"), self.back_to_select, 120)
-        self.folder_btn = ctk.CTkButton(run, text=t("open_folder"), height=42, width=120, fg_color=GOOD, hover_color="#32b078",
-                                        text_color="#06210f", command=lambda: self.open_path(self.summary["dest"]))
+        self.folder_btn = ctk.CTkButton(run, text=t("open_folder"), height=42, width=120, fg_color=GOOD, hover_color=ui.tint(GOOD, 0.15, "#000000"),
+                                        text_color=ON_GOOD, command=lambda: self.open_path(self.summary["dest"]))
         self.report_btn = self.plain_button(run, t("open_report"), lambda: self.open_path(self.summary["report_dir"]), 120)
         self.phase_label = ctk.CTkLabel(run, text=t("ready"), font=("Segoe UI Semibold", 13), text_color=TEXT, anchor="e")
         self.phase_label.pack(side="right")
@@ -316,7 +316,7 @@ class RecoveryView(ctk.CTkFrame):
         self.log = ctk.CTkTextbox(bottom, fg_color=CARD, border_width=1, border_color=BORDER, text_color=TEXT,
                                   font=("Consolas", 11), corner_radius=12, wrap="word")
         self.log.pack(fill="both", expand=False, pady=(8, 0))
-        for tag, color in (("good", GOOD), ("warn", WARN), ("bad", BAD), ("head", "#ffffff")):
+        for tag, color in (("good", GOOD), ("warn", WARN), ("bad", BAD), ("head", HEAD)):
             self.log.tag_config(tag, foreground=color)
         self.log.configure(state="disabled")
         self.fill_tree()
@@ -340,7 +340,7 @@ class RecoveryView(ctk.CTkFrame):
         self.graph = tk.Canvas(side, height=54, bg=BG, highlightthickness=0, bd=0)
         self.graph.pack(fill="x", padx=16, pady=(8, 4))
         body = ctk.CTkScrollableFrame(side, fg_color=CARD, scrollbar_button_color=BORDER,
-                                      scrollbar_button_hover_color="#33405c")
+                                      scrollbar_button_hover_color=HOVER)
         body.pack(fill="both", expand=True, padx=(6, 2), pady=(0, 10))
         self.pv = {}
 
@@ -444,7 +444,7 @@ class RecoveryView(ctk.CTkFrame):
         w, h = max(g.winfo_width(), 50), max(g.winfo_height(), 20)
         data = list(self.samples)
         if len(data) < 2:
-            g.create_text(w // 2, h // 2, text=t("graph_empty"), fill="#5b657a", font=("Segoe UI", 9))
+            g.create_text(w // 2, h // 2, text=t("graph_empty"), fill=FAINT, font=("Segoe UI", 9))
             return
         top = max(data) or 1.0
         step = (w - 4) / float(self.samples.maxlen - 1)
@@ -452,7 +452,7 @@ class RecoveryView(ctk.CTkFrame):
         pts = []
         for i, v in enumerate(data):
             pts += [x0 + i * step, h - 3 - (h - 16) * v / top]
-        g.create_polygon([pts[0], h] + pts + [pts[-2], h], fill="#1b3358", outline="")
+        g.create_polygon([pts[0], h] + pts + [pts[-2], h], fill=GRAPH_FILL, outline="")
         g.create_line(pts, fill=ACCENT, width=2)
         g.create_text(4, 2, anchor="nw", text=t("graph_peak", speed=self.amount(top)), fill=MUTED, font=("Segoe UI", 8))
 
@@ -629,7 +629,7 @@ class RecoveryView(ctk.CTkFrame):
         if not row:
             return
         m = tk.Menu(self, tearoff=0, bg=CARD, fg=TEXT, activebackground=ACCENT, activeforeground="#ffffff",
-                    disabledforeground="#5b657a", bd=0, relief="flat", font=("Segoe UI", 10))
+                    disabledforeground=FAINT, bd=0, relief="flat", font=("Segoe UI", 10))
         busy = self.worker is not None and self.worker.is_alive()
         lock = "disabled" if busy else "normal"
         if row["kind"] == "image":
@@ -722,7 +722,7 @@ class RecoveryView(ctk.CTkFrame):
         ctk.CTkLabel(win, text=t("letter_prompt", name=part_name(p)), text_color=TEXT, font=("Segoe UI", 13)).pack(pady=(22, 10))
         choice = tk.StringVar(value=free[0])
         ctk.CTkOptionMenu(win, values=free, variable=choice, width=90, fg_color=CARD, button_color=BORDER,
-                          button_hover_color="#33405c", text_color=TEXT).pack()
+                          button_hover_color=HOVER, text_color=TEXT).pack()
 
         def apply():
             letter = choice.get()
@@ -1174,7 +1174,7 @@ class RecoveryView(ctk.CTkFrame):
         self.rtree.selection_set(iid)
         self.rtree.focus(iid)
         m = tk.Menu(self, tearoff=0, bg=CARD, fg=TEXT, activebackground=ACCENT, activeforeground="#ffffff",
-                    disabledforeground="#5b657a", bd=0, relief="flat", font=("Segoe UI", 10))
+                    disabledforeground=FAINT, bd=0, relief="flat", font=("Segoe UI", 10))
         idle = "normal" if self.mode == "results" else "disabled"
         m.add_command(label=t("m_untick" if e.tick() == 1 else "m_tick"), state=idle if e.state != "fail" else "disabled",
                       command=lambda: self.toggle_entry(e))

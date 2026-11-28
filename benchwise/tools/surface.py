@@ -50,8 +50,8 @@ texts({
 
 CHUNK = 4 << 20
 CELLS_X, CELLS_Y = 60, 18
-LEVELS = [("fast", 0.05, "#1f7a4a"), ("ok", 0.15, "#3ecf8e"), ("slow", 0.5, "#f5b84b"), ("vslow", 1e9, "#e07a2c")]
-BAD_COLOR, EMPTY = "#f26d6d", "#222c42"
+LEVELS = [("fast", 0.05, ui.GOOD_DIM), ("ok", 0.15, ui.GOOD), ("slow", 0.5, ui.WARN), ("vslow", 1e9, "#e07a2c")]
+BAD_COLOR, EMPTY = ui.BAD, ui.KEY
 RANK = {"empty": 0, "fast": 1, "ok": 2, "slow": 3, "vslow": 4, "bad": 5}
 
 
@@ -82,7 +82,7 @@ class View(ToolView):
         row.pack(fill="x", padx=18, pady=(0, 8))
         ctk.CTkLabel(row, text=t("sc_disk"), font=("Segoe UI", 12), text_color=ui.TEXT).pack(side="left")
         self.choice = ctk.CTkOptionMenu(row, values=[t("sc_loading")], width=420, fg_color=ui.CARD,
-                                        button_color=ui.BORDER, button_hover_color="#33405c", text_color=ui.TEXT)
+                                        button_color=ui.BORDER, button_hover_color=ui.HOVER, text_color=ui.TEXT)
         self.choice.pack(side="left", padx=10)
         self.start_btn = ui.button(row, t("sc_start"), self.start, 110, primary=True)
         self.start_btn.pack(side="left", padx=(8, 0))

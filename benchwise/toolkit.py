@@ -175,7 +175,7 @@ def table(parent, columns, height=8, stretch=None):
                     borderwidth=0, font=("Segoe UI", 10))
         s.configure("Tool.Treeview.Heading", background=BORDER, foreground=MUTED, relief="flat",
                     font=("Segoe UI", 9, "bold"), padding=(6, 5))
-        s.map("Tool.Treeview", background=[("selected", "#22304d")])
+        s.map("Tool.Treeview", background=[("selected", ui.SELECT)])
         s.layout("Tool.Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
         _style_done.add(id(top))
     holder = ctk.CTkFrame(parent, fg_color=CARD, height=10)    # grows to the table; the default 200 px would leave a gap
