@@ -332,6 +332,19 @@ The approach builds on [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI),
 licences: zapret (MIT), WinDivert (LGPL-3.0), cygwin1.dll (LGPL-3.0); they are downloaded unchanged
 from their publishers and are not part of Benchwise. Use Passage in line with the laws that apply to you.
 
+## Updates, privacy and contact
+
+- **Updates.** A few seconds after the window opens, Benchwise asks the project's release page whether
+  a newer version exists; only `Benchwise/<version>` is sent. If there is one, a card at the bottom right
+  shows what is new and installs it with one click. Turn the check off under **Settings** at the top right.
+- **Privacy.** No account, no advertising, no telemetry. Apart from that update check, Benchwise connects
+  to the internet only when you start a tool that needs it (speed test, network check, Passage). Every
+  connection is listed in the [code signing policy](CODE_SIGNING_POLICY.md#privacy-policy).
+- **Network check.** It looks only at your own connection and your own router, so you can understand and
+  check your network quickly. It is not meant for examining or attacking anyone else's network.
+- **Contact.** [Benchwise@idlepose.com](mailto:Benchwise@idlepose.com), also shown at the bottom of the
+  window. Bugs and suggestions are welcome as [issues](https://github.com/ferhat37ozkan/Benchwise/issues).
+
 ## Disclaimer and license
 
 MIT License, see [LICENSE](LICENSE). The software is provided without warranty. It never writes
@@ -529,6 +542,20 @@ değiştirilmeden indirilir, Benchwise'ın parçası değildir. Geçit'i size uy
 ## Kaynaktan çalıştırma ve derleme
 
 [BUILDING.md](BUILDING.md) dosyasının Türkçe bölümünde anlatılıyor.
+
+## Güncellemeler, gizlilik ve iletişim
+
+- **Güncellemeler.** Pencere açıldıktan birkaç saniye sonra Benchwise, projenin sürüm sayfasına daha yeni
+  bir sürüm olup olmadığını sorar; yalnızca `Benchwise/<sürüm>` gönderilir. Yeni sürüm varsa sağ altta
+  çıkan kart nelerin değiştiğini gösterir ve tek tıkla kurar. Kontrol, sağ üstteki **Ayarlar**'dan kapatılır.
+- **Gizlilik.** Hesap, reklam ve telemetri yok. Bu güncelleme kontrolü dışında Benchwise internete yalnızca
+  siz bağlantı gerektiren bir araç başlatınca bağlanır (hız testi, ağ kontrolü, Geçit). Bütün bağlantılar
+  [kod imzalama politikasında](CODE_SIGNING_POLICY.md#gizlilik-politikası) listelenmiştir.
+- **Ağ kontrolü.** Yalnızca kendi bağlantınıza ve kendi modeminize bakar; amacı ağınızı hızlıca anlamanızı
+  ve kontrol etmenizi sağlamaktır. Başkasının ağını incelemek ya da ona saldırmak için değildir.
+- **İletişim.** [Benchwise@idlepose.com](mailto:Benchwise@idlepose.com); adres pencerenin altında da
+  görünür. Hata bildirimleri ve öneriler [issue](https://github.com/ferhat37ozkan/Benchwise/issues) olarak
+  açılabilir.
 
 ## Lisans
 
