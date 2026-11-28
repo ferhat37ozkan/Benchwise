@@ -68,15 +68,14 @@ HOVER, SELECT, SUNKEN, KEY, FAINT = _P["HOVER"], _P["SELECT"], _P["SUNKEN"], _P[
 GOOD_DIM, GOOD_TINT, ON_GOOD, GRAPH_FILL = _P["GOOD_DIM"], _P["GOOD_TINT"], _P["ON_GOOD"], _P["GRAPH_FILL"]
 TRAIL, HEAD, CHIP = _P["TRAIL"], _P["HEAD"], _P["CHIP"]
 LEVEL = {"good": GOOD, "warning": WARN, "bad": BAD, "unknown": MUTED, "info": ACCENT}
-RADIUS = 14 if LIGHT else 12            # cards
-BTN_RADIUS = 18 if LIGHT else 6         # light: pill buttons
+RADIUS = 14                             # cards
+BTN_RADIUS = 18                         # pill buttons
 # light look: a slate knob, so the switch stands out on a white bar (a white knob melts into it)
 SWITCH = dict(fg_color="#d5dde8", button_color="#475569", button_hover_color="#334155") if LIGHT else {}
 
 
-# neutral (secondary) buttons drawn by hand: grey blocks in the dark look, white outlined pills in the light one
-NEUTRAL = (dict(fg_color=CARD, hover_color=HOVER, border_width=1, border_color=BORDER, corner_radius=BTN_RADIUS)
-           if LIGHT else dict(fg_color=BORDER, hover_color=HOVER))
+# neutral (secondary) buttons drawn by hand: outlined pills on the card colour
+NEUTRAL = dict(fg_color=CARD, hover_color=HOVER, border_width=1, border_color=BORDER, corner_radius=BTN_RADIUS)
 # segmented buttons share one text colour for every segment, so the light look keeps white text on a mid grey
 SEGMENT = (dict(fg_color="#aab5c6", unselected_color="#aab5c6", unselected_hover_color="#98a4b7",
                 selected_color=ACCENT, selected_hover_color=ACCENT_HOVER, text_color="#ffffff") if LIGHT
@@ -91,12 +90,14 @@ def pill_body(pill):
     """The contents of a rounded status bar sit in an inner frame kept clear of the bar's
     outline, so labels and switches do not paint over it (the bar would look cut into pieces)."""
     body = ctk.CTkFrame(pill, fg_color="transparent")
-    body.pack(padx=9, pady=4) if LIGHT else body.pack(padx=4, pady=2)
+    body.pack(padx=9, pady=4)
     return body
 
 
-def tint(color, amount=0.88, base="#ffffff"):
-    """``color`` mixed with ``base`` (white by default): the pastel background of an icon or chip."""
+def tint(color, amount=0.88, base=None):
+    """``color`` mixed with ``base`` (the card colour by default: white in the light look, so a pastel;
+    dark blue-grey in the dark look, so a deep shade): the background of an icon or chip."""
+    base = base or CARD
     a = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
     b = [int(base[i:i + 2], 16) for i in (1, 3, 5)]
     return "#%02x%02x%02x" % tuple(round(x + (y - x) * amount) for x, y in zip(a, b))
@@ -227,7 +228,7 @@ def button(parent, text, command, width=110, primary=False, **kw):
                              hover_color=ACCENT_HOVER, font=("Segoe UI Semibold", 12),
                              corner_radius=BTN_RADIUS, **kw)
     return ctk.CTkButton(parent, text=text, command=command, width=width, height=30, fg_color=CARD,
-                         hover_color=HOVER if LIGHT else BORDER, border_width=1, border_color=BORDER, text_color=TEXT,
+                         hover_color=HOVER, border_width=1, border_color=BORDER, text_color=TEXT,
                          corner_radius=BTN_RADIUS, **kw)
 
 
