@@ -60,7 +60,7 @@ Most of the rest of this page describes File Recovery.
   safe way to handle a failing disk.
 - Portable: one `.exe`, nothing to install, no Python needed. English and Turkish interface.
 
-![Result](docs/screenshot-result.png)
+![File Recovery](docs/screenshot-result.png)
 
 ## Download and use
 
@@ -334,6 +334,8 @@ from their publishers and are not part of Benchwise. Use Passage in line with th
 
 ## Updates, privacy and contact
 
+- **Look.** Light (the default) or dark, under **Settings** at the top right; both have the same layout.
+  The choice is kept across updates.
 - **Updates.** A few seconds after the window opens, Benchwise asks the project's release page whether
   a newer version exists; only `Benchwise/<version>` is sent. If there is one, a card at the bottom right
   shows what is new and installs it with one click. Turn the check off under **Settings** at the top right.
@@ -545,6 +547,8 @@ değiştirilmeden indirilir, Benchwise'ın parçası değildir. Geçit'i size uy
 
 ## Güncellemeler, gizlilik ve iletişim
 
+- **Görünüm.** Açık (varsayılan) ya da koyu; sağ üstteki **Ayarlar**'dan seçilir, ikisinin düzeni aynıdır.
+  Seçim güncellemelerde korunur.
 - **Güncellemeler.** Pencere açıldıktan birkaç saniye sonra Benchwise, projenin sürüm sayfasına daha yeni
   bir sürüm olup olmadığını sorar; yalnızca `Benchwise/<sürüm>` gönderilir. Yeni sürüm varsa sağ altta
   çıkan kart nelerin değiştiğini gösterir ve tek tıkla kurar. Kontrol, sağ üstteki **Ayarlar**'dan kapatılır.

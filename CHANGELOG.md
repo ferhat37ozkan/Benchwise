@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.7.0
+
+Changed
+
+- **New look.** Home page with category tabs, a hero card for File Recovery with Disk Health and Network
+  Inspector beside it, and wide cards that stretch to the window; category pages use the same tabs.
+  Rounded pill buttons, pastel icon tiles, one unbroken bar per switch in the top bar.
+- **Light and dark** share this layout; light is the default. Settings > Look switches and restarts
+  Benchwise (`elevate.restart`); the choice (`theme`) is kept in the settings file across updates.
+- Every colour comes from `benchwise.ui` (two palettes: `HOVER`, `SELECT`, `KEY`, `SEGMENT`, `NEUTRAL`...);
+  the tools no longer hardcode shades. The old tall cards are gone.
+- The window title is just "Benchwise"; the version is in the footer.
+- README screenshots show the new look.
+
+
 ## 1.6.3
 
 Added
