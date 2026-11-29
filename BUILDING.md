@@ -151,7 +151,7 @@ To see what the scanner finds in an image without recovering anything:
 3. Run `.\build.ps1`.
 4. Start the exe once and recover something from an image to make sure the build works.
 5. Push the commit and a tag. GitHub Actions (`.github/workflows/build.yml`) builds both exes from
-   that commit, signs them once signing is set up, and creates a **draft** release with the notes:
+   that commit and creates a **draft** release with the notes:
 
 ```powershell
 git push origin main
@@ -324,7 +324,7 @@ Kurtarma yapmadan, tarayıcının bir imajda ne bulduğunu görmek için:
 3. `.\build.ps1` çalıştırın.
 4. Exe'yi bir kez açıp bir imajdan kurtarma yaparak derlemenin çalıştığını görün.
 5. Commit'i ve etiketi gönderin. GitHub Actions (`.github/workflows/build.yml`) iki exe'yi o
-   commit'ten derler, imzalama kuruluysa imzalar ve notlarla birlikte **taslak** bir sürüm açar:
+   commit'ten derler ve notlarla birlikte **taslak** bir sürüm açar:
 
 ```powershell
 git push origin main

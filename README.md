@@ -345,7 +345,7 @@ from their publishers and are not part of Benchwise. Use Passage in line with th
   shows what is new and installs it with one click. Turn the check off under **Settings** at the top right.
 - **Privacy.** No account, no advertising, no telemetry. Apart from that update check, Benchwise connects
   to the internet only when you start a tool that needs it (speed test, network check, Passage). Every
-  connection is listed in the [code signing policy](CODE_SIGNING_POLICY.md#privacy-policy).
+  connection is listed in the [privacy page](PRIVACY.md#privacy).
 - **Network check.** It looks only at your own connection and your own router, so you can understand and
   check your network quickly. It is not meant for examining or attacking anyone else's network.
 - **Contact.** [Benchwise@idlepose.com](mailto:Benchwise@idlepose.com), also shown at the bottom of the
@@ -356,12 +356,6 @@ from their publishers and are not part of Benchwise. Use Passage in line with th
 MIT License, see [LICENSE](LICENSE). The software is provided without warranty. It never writes
 to the source disk during recovery, but no recovery tool can guarantee a result. For
 irreplaceable data on a physically damaged disk, consult a professional recovery service first.
-
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
-[SignPath Foundation](https://signpath.org). How releases are built, who approves them and which
-network connections the program makes: [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 
 ---
 
@@ -561,7 +555,7 @@ değiştirilmeden indirilir, Benchwise'ın parçası değildir. Geçit'i size uy
   çıkan kart nelerin değiştiğini gösterir ve tek tıkla kurar. Kontrol, sağ üstteki **Ayarlar**'dan kapatılır.
 - **Gizlilik.** Hesap, reklam ve telemetri yok. Bu güncelleme kontrolü dışında Benchwise internete yalnızca
   siz bağlantı gerektiren bir araç başlatınca bağlanır (hız testi, ağ kontrolü, Geçit). Bütün bağlantılar
-  [kod imzalama politikasında](CODE_SIGNING_POLICY.md#gizlilik-politikası) listelenmiştir.
+  [gizlilik sayfasında](PRIVACY.md#gizlilik) listelenmiştir.
 - **Ağ kontrolü.** Yalnızca kendi bağlantınıza ve kendi modeminize bakar; amacı ağınızı hızlıca anlamanızı
   ve kontrol etmenizi sağlamaktır. Başkasının ağını incelemek ya da ona saldırmak için değildir.
 - **İletişim.** [Benchwise@idlepose.com](mailto:Benchwise@idlepose.com); adres pencerenin altında da
@@ -572,10 +566,3 @@ değiştirilmeden indirilir, Benchwise'ın parçası değildir. Geçit'i size uy
 
 MIT. Yazılım garantisiz sunulur; kurtarma sırasında kaynak diske asla yazmaz, ancak hiçbir
 kurtarma aracı sonuç garantisi veremez.
-
-## Kod imzalama politikası
-
-Ücretsiz kod imzalama [SignPath.io](https://about.signpath.io), sertifika
-[SignPath Foundation](https://signpath.org) tarafından sağlanmaktadır. Sürümlerin nasıl derlendiği,
-kimin onayladığı ve programın hangi ağ bağlantılarını kurduğu:
-[CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md#kod-imzalama-politikası).

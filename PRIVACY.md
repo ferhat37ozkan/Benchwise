@@ -1,58 +1,27 @@
-# Code signing policy
+# Privacy and network connections
 
-Türkçesi [aşağıda](#kod-imzalama-politikası).
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
-[SignPath Foundation](https://signpath.org).
+Türkçesi [aşağıda](#gizlilik-ve-ağ-bağlantıları).
 
 Benchwise is free and open-source software under the [MIT License](LICENSE). It has no paid
-edition, no account, no advertising and no telemetry. Code signing exists for one reason: so
-that people who download `Benchwise.exe` can check that it really comes from this project and
-has not been changed on the way.
+edition, no account, no advertising and no telemetry.
 
-## What is signed
+## How releases are built
 
-- `Benchwise.exe` and `Benchwise-cli.exe`, the two files attached to each
-  [release](https://github.com/ferhat37ozkan/Benchwise/releases).
-- Nothing else. Third-party components that Benchwise downloads on request (listed below) keep
-  their own authors' signatures and are never signed under this project's name.
+Every release is built from a tagged commit of this repository by GitHub Actions
+([`.github/workflows/build.yml`](.github/workflows/build.yml)), on GitHub's machines, and attached
+to a draft release that is checked before it is published. Anyone can follow the chain: each
+release links to its tag, the tag to its commit, and the workflow run is public in the
+[Actions](https://github.com/ferhat37ozkan/Benchwise/actions) tab. The files are not code-signed;
+GitHub shows the SHA-256 of every release file, so a download can be checked against it.
 
-Signing starts with the first release after this project's application is approved. Earlier
-releases are unsigned.
-
-## How a signed release is made
-
-1. Every release is built from a tagged commit of this repository by GitHub Actions
-   ([`.github/workflows/build.yml`](.github/workflows/build.yml)), on GitHub's machines. No
-   release file is built on a personal computer.
-2. The built files are sent to SignPath, which checks that they come from that workflow run and
-   that their product name and version match the project.
-3. An approver reviews and manually approves each signing request. Nothing is signed
-   automatically.
-4. The signed files are attached to a draft release, checked, and only then published.
-
-Anyone can follow this chain: each release links to its tag, the tag to its commit, and the
-workflow run is public in the [Actions](https://github.com/ferhat37ozkan/Benchwise/actions) tab.
-
-## Team roles
-
-| Role | Members |
-|------|---------|
-| Committers and reviewers | [Ferhat Özkan](https://github.com/ferhat37ozkan) |
-| Approvers | [Ferhat Özkan](https://github.com/ferhat37ozkan) |
-
-Changes from outside contributors (pull requests) are reviewed by a committer before they are
-merged. All team members use multi-factor authentication for GitHub and SignPath.
-
-## Privacy policy
+## Privacy
 
 This program will not transfer any information to other networked systems unless specifically
-requested by the user or the person installing or operating it.
+requested by the user or the person operating it.
 
 The one exception is the update check described first below; it is on by default and can be
-turned off under **Settings** in the program. Every network connection Benchwise
-can make is listed here. None of them carries personal data, files, disk contents or a user
-identifier.
+turned off under **Settings** in the program. Every network connection Benchwise can make is listed
+here. None of them carries personal data, files, disk contents or a user identifier.
 
 | When | Connects to | What is sent |
 |------|-------------|--------------|
@@ -88,9 +57,8 @@ its data folder is `%LOCALAPPDATA%\Benchwise`.
 | [WinDivert](https://github.com/basil00/WinDivert) (part of zapret) | basil00 | LGPL-3.0 | Passage |
 | [AMD_RC2t7](https://thilmera.com/en/project/AMD_RC2t7/) | Gakuto Matsumura | [the author's terms](https://thilmera.com/en/project/AMD_RC2t7/page-help-3) | Disk Health on AMD RAID |
 
-None of them is included in the signed files. They are downloaded only on the user's request,
-from their official addresses, and checked against pinned SHA-256 values. None of them sends
-data anywhere.
+None of them is included in Benchwise. They are downloaded only on the user's request, from their
+official addresses, and checked against pinned SHA-256 values. None of them sends data anywhere.
 
 ## Intended use of the network check
 
@@ -113,65 +81,36 @@ check. Responsibility for any other use lies with the person who uses it, not wi
 
 ## Reporting a problem
 
-If you find a signed file that you believe was not built from this repository, or that behaves
-differently from what is described here, please open an
+If Benchwise behaves differently from what is described here, please open an
 [issue](https://github.com/ferhat37ozkan/Benchwise/issues). For a security problem, please use
 [private vulnerability reporting](https://github.com/ferhat37ozkan/Benchwise/security/advisories/new)
 instead.
 
 ---
 
-# Kod imzalama politikası
-
-Ücretsiz kod imzalama [SignPath.io](https://about.signpath.io) tarafından, sertifika
-[SignPath Foundation](https://signpath.org) tarafından sağlanmaktadır.
+# Gizlilik ve ağ bağlantıları
 
 Benchwise, [MIT Lisansı](LICENSE) ile yayınlanan ücretsiz ve açık kaynaklı bir yazılımdır. Ücretli
-sürümü, hesap zorunluluğu, reklamı ve telemetrisi yoktur. Kod imzalamanın tek amacı şudur:
-`Benchwise.exe`'yi indiren kişi, dosyanın gerçekten bu projeden geldiğini ve yolda
-değiştirilmediğini doğrulayabilsin.
+sürümü, hesap zorunluluğu, reklamı ve telemetrisi yoktur.
 
-## Neler imzalanır
+## Sürümler nasıl derlenir
 
-- Her [sürüme](https://github.com/ferhat37ozkan/Benchwise/releases) eklenen iki dosya:
-  `Benchwise.exe` ve `Benchwise-cli.exe`.
-- Başka hiçbir şey. Benchwise'ın istek üzerine indirdiği üçüncü taraf bileşenler (aşağıda) kendi
-  yazarlarının imzasını taşır; hiçbir zaman bu projenin adıyla imzalanmaz.
+Her sürüm, bu depodaki etiketli bir commit'ten GitHub Actions ile
+([`.github/workflows/build.yml`](.github/workflows/build.yml)) GitHub'ın makinelerinde derlenir ve
+önce taslak bir sürüme eklenip kontrol edildikten sonra yayınlanır. Bu zinciri herkes izleyebilir:
+her sürüm kendi etiketine, etiket commit'ine bağlıdır ve iş akışı çalıştırmaları
+[Actions](https://github.com/ferhat37ozkan/Benchwise/actions) sekmesinde herkese açıktır. Dosyalar
+kod imzalı değildir; GitHub her sürüm dosyasının SHA-256 özetini gösterir, indirilen dosya bununla
+karşılaştırılabilir.
 
-İmzalama, projenin başvurusu onaylandıktan sonraki ilk sürümle başlar. Önceki sürümler imzasızdır.
+## Gizlilik
 
-## İmzalı bir sürüm nasıl hazırlanır
-
-1. Her sürüm, bu depodaki etiketli bir commit'ten GitHub Actions ile
-   ([`.github/workflows/build.yml`](.github/workflows/build.yml)) GitHub'ın makinelerinde derlenir.
-   Hiçbir sürüm dosyası kişisel bir bilgisayarda derlenmez.
-2. Derlenen dosyalar SignPath'e gönderilir. SignPath, dosyaların o iş akışından geldiğini ve ürün
-   adıyla sürümünün projeyle eşleştiğini kontrol eder.
-3. Her imzalama isteğini bir onaylayıcı inceler ve elle onaylar. Hiçbir şey otomatik imzalanmaz.
-4. İmzalı dosyalar taslak bir sürüme eklenir, kontrol edilir ve ancak ondan sonra yayınlanır.
-
-Bu zinciri herkes izleyebilir: her sürüm kendi etiketine, etiket commit'ine bağlıdır ve iş akışı
-çalıştırmaları [Actions](https://github.com/ferhat37ozkan/Benchwise/actions) sekmesinde herkese açıktır.
-
-## Ekip rolleri
-
-| Rol | Üyeler |
-|-----|--------|
-| Geliştiriciler ve inceleyiciler | [Ferhat Özkan](https://github.com/ferhat37ozkan) |
-| Onaylayıcılar | [Ferhat Özkan](https://github.com/ferhat37ozkan) |
-
-Dışarıdan gelen katkılar (pull request) birleştirilmeden önce bir geliştirici tarafından
-incelenir. Bütün ekip üyeleri GitHub ve SignPath için çok aşamalı kimlik doğrulama kullanır.
-
-## Gizlilik politikası
-
-Bu program, kullanıcı ya da programı kuran veya çalıştıran kişi özellikle istemedikçe başka ağ
-sistemlerine hiçbir bilgi aktarmaz.
+Bu program, kullanıcı ya da programı çalıştıran kişi özellikle istemedikçe başka ağ sistemlerine
+hiçbir bilgi aktarmaz.
 
 Tek istisna, aşağıda ilk sırada anlatılan güncelleme kontrolüdür; varsayılan olarak açıktır ve
-programdaki **Ayarlar** bölümünden kapatılabilir. Benchwise'ın kurabileceği bütün
-ağ bağlantıları burada listelenmiştir. Hiçbiri kişisel veri, dosya, disk içeriği ya da kullanıcı
-kimliği taşımaz.
+programdaki **Ayarlar** bölümünden kapatılabilir. Benchwise'ın kurabileceği bütün ağ bağlantıları
+burada listelenmiştir. Hiçbiri kişisel veri, dosya, disk içeriği ya da kullanıcı kimliği taşımaz.
 
 | Ne zaman | Nereye bağlanır | Ne gönderilir |
 |----------|-----------------|---------------|
@@ -207,8 +146,8 @@ Veri klasörü `%LOCALAPPDATA%\Benchwise`'tır.
 | [WinDivert](https://github.com/basil00/WinDivert) (zapret'in parçası) | basil00 | LGPL-3.0 | Geçit |
 | [AMD_RC2t7](https://thilmera.com/en/project/AMD_RC2t7/) | Gakuto Matsumura | [yazarın koşulları](https://thilmera.com/en/project/AMD_RC2t7/page-help-3) | AMD RAID'de Disk Sağlığı |
 
-Hiçbiri imzalı dosyaların içinde değildir. Yalnızca kullanıcı isteyince, resmi adreslerinden
-indirilir ve sabitlenmiş SHA-256 değerleriyle karşılaştırılır. Hiçbiri bir yere veri göndermez.
+Hiçbiri Benchwise'ın içinde değildir. Yalnızca kullanıcı isteyince, resmi adreslerinden indirilir
+ve sabitlenmiş SHA-256 değerleriyle karşılaştırılır. Hiçbiri bir yere veri göndermez.
 
 ## Ağ kontrolünün kullanım amacı
 
@@ -231,8 +170,7 @@ aracı kullanan kişiye aittir.
 
 ## Sorun bildirme
 
-Bu depodan derlenmediğini düşündüğünüz ya da burada anlatılandan farklı davranan imzalı bir dosya
-bulursanız lütfen bir [issue](https://github.com/ferhat37ozkan/Benchwise/issues) açın. Güvenlik
-sorunları için bunun yerine
-[gizli güvenlik açığı bildirimini](https://github.com/ferhat37ozkan/Benchwise/security/advisories/new)
+Benchwise burada anlatılandan farklı davranırsa lütfen bir
+[issue](https://github.com/ferhat37ozkan/Benchwise/issues) açın. Güvenlik sorunları için bunun
+yerine [gizli güvenlik açığı bildirimini](https://github.com/ferhat37ozkan/Benchwise/security/advisories/new)
 kullanın.
