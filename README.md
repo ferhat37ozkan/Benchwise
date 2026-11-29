@@ -197,21 +197,72 @@ Be clear about these before relying on it:
 7. **Repair from twins**, write the **report** of this run, **unlock** the disk. Step 6 and 7
    can be repeated for other files or another destination at any time.
 
-## Run from source
+## Build from source
 
-Setup, the command line, building the exe and cutting a release are covered in
-[BUILDING.md](BUILDING.md) (English and Turkish). The short version:
+You only need this if you want to change the code or build the exe yourself. To just use the
+program, download `Benchwise.exe` from the Releases page.
+
+### What you need
+
+| Tool | Why | Where |
+|---|---|---|
+| Windows 10 or 11, 64-bit | Benchwise is a Windows program | |
+| Python 3.12 | runs the source and the build | [python.org/downloads](https://www.python.org/downloads/windows/): tick **"Add python.exe to PATH"** and keep the **py launcher** |
+| Git (optional) | to clone instead of downloading the zip | [git-scm.com](https://git-scm.com/download/win) |
+
+Everything else (customtkinter, Pillow, PyInstaller) is installed by the build script into a local
+`.venv` folder; nothing is installed system-wide.
+
+### Steps
+
+Open PowerShell and run:
 
 ```powershell
-git clone https://github.com/ferhat37ozkan/Benchwise.git
+git clone https://github.com/ferhat37ozkan/Benchwise.git      # or download and unzip the source
 cd Benchwise
-py -3.12 -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-.\.venv\Scripts\python run.py        # from an elevated prompt
-.\build.ps1                          # writes dist\Benchwise.exe
+.\build.ps1
 ```
 
+If PowerShell refuses to run the script (execution policy), use:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+`build.ps1` creates `.venv` if it is missing, installs the requirements and PyInstaller, and writes:
+
+- `dist\Benchwise.exe` - the window (about 20 MB)
+- `dist\Benchwise-cli.exe` - the command line (about 9 MB)
+
+It prints the size and SHA-256 of both at the end. A build takes a minute or two.
+
+### Run without building
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\python run.py            # the window; start PowerShell as administrator for disk tools
+.\.venv\Scripts\python -m benchwise --help   # the command line
+```
+
+To work on the interface without touching any disk, set `$env:BENCHWISE_FAKE_DISKS = "docs\demo-disks.json"`
+first: the app then shows made-up disks and refuses every disk operation.
+
+### If something goes wrong
+
+- **"PyInstaller failed ... is Benchwise still running?"** - close Benchwise (also the icon next to the
+  clock) and run the script again; a running exe cannot be overwritten.
+- **`py` is not recognised** - Python was installed without the py launcher or PATH; reinstall it with
+  both options ticked.
+- **The antivirus removes the new exe** - some products flag PyInstaller one-file programs on principle.
+  Add an exclusion for the `dist` folder while you build.
+
+Official releases are built the same way by GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)).
+More detail - tests, the release steps, where things are in the code - is in [BUILDING.md](BUILDING.md).
+
 ### Code map
+
+File Recovery lives in `benchwise/recovery/`; the window and the other tools in `benchwise/`.
 
 | File | Role |
 |---|---|
@@ -542,9 +593,70 @@ Yaklaşım [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI),
 bileşenler ve lisansları: zapret (MIT), WinDivert (LGPL-3.0), cygwin1.dll (LGPL-3.0); yayıncılarından
 değiştirilmeden indirilir, Benchwise'ın parçası değildir. Geçit'i size uygulanan yasalara uygun kullanın.
 
-## Kaynaktan çalıştırma ve derleme
+## Kaynaktan derleme
 
-[BUILDING.md](BUILDING.md) dosyasının Türkçe bölümünde anlatılıyor.
+Bu bölüm yalnızca kodu değiştirmek ya da exe'yi kendiniz derlemek istiyorsanız gerekli. Programı
+sadece kullanmak için Releases sayfasından `Benchwise.exe` dosyasını indirin.
+
+### Gerekenler
+
+| Araç | Ne için | Nereden |
+|---|---|---|
+| Windows 10 ya da 11, 64 bit | Benchwise bir Windows programı | |
+| Python 3.12 | kaynak kodu çalıştırmak ve derlemek için | [python.org/downloads](https://www.python.org/downloads/windows/): kurarken **"Add python.exe to PATH"** kutusunu işaretleyin, **py launcher** seçili kalsın |
+| Git (isteğe bağlı) | zip indirmek yerine klonlamak için | [git-scm.com](https://git-scm.com/download/win) |
+
+Geri kalan her şeyi (customtkinter, Pillow, PyInstaller) derleme betiği proje içindeki `.venv`
+klasörüne kendisi kurar; sisteme hiçbir şey kurulmaz.
+
+### Adımlar
+
+PowerShell'i açıp şunları çalıştırın:
+
+```powershell
+git clone https://github.com/ferhat37ozkan/Benchwise.git      # ya da kaynak kodu zip olarak indirip açın
+cd Benchwise
+.\build.ps1
+```
+
+PowerShell betiği çalıştırma ilkesi yüzünden reddederse:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+`build.ps1`, `.venv` yoksa oluşturur, gereksinimleri ve PyInstaller'ı kurar ve şunları üretir:
+
+- `dist\Benchwise.exe` - pencere (yaklaşık 20 MB)
+- `dist\Benchwise-cli.exe` - komut satırı (yaklaşık 9 MB)
+
+Sonunda ikisinin boyutunu ve SHA-256 özetini yazar. Derleme bir iki dakika sürer.
+
+### Derlemeden çalıştırma
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\python run.py            # pencere; disk araçları için PowerShell'i yönetici olarak açın
+.\.venv\Scripts\python -m benchwise --help   # komut satırı
+```
+
+Hiçbir diske dokunmadan arayüz üzerinde çalışmak için önce
+`$env:BENCHWISE_FAKE_DISKS = "docs\demo-disks.json"` ayarlayın: uygulama örnek diskler gösterir ve bütün
+disk işlemlerini reddeder.
+
+### Bir sorun çıkarsa
+
+- **"PyInstaller failed ... is Benchwise still running?"** - Benchwise'ı (saatin yanındaki simgesi dahil)
+  kapatıp betiği yeniden çalıştırın; çalışan bir exe'nin üzerine yazılamaz.
+- **`py` tanınmıyor** - Python, py launcher ya da PATH seçeneği olmadan kurulmuş; iki seçenek de işaretli
+  olarak yeniden kurun.
+- **Antivirüs yeni exe'yi siliyor** - bazı antivirüsler PyInstaller ile yapılmış tek dosyalık programları
+  ilke olarak işaretler. Derleme sırasında `dist` klasörü için istisna ekleyin.
+
+Resmi sürümler de aynı şekilde GitHub Actions ile derlenir ([`.github/workflows/build.yml`](.github/workflows/build.yml)).
+Testler, sürüm yayınlama adımları ve kodda neyin nerede olduğu [BUILDING.md](BUILDING.md) dosyasının
+Türkçe bölümünde anlatılıyor.
 
 ## Güncellemeler, gizlilik ve iletişim
 
