@@ -6,8 +6,8 @@ Network, Windows Repair, Cleanup & Privacy); each holds its tools. Tools that ne
 marked with a shield and ask for them only when you open one.
 
 Every category has working tools: disk health with live temperatures next to the clock, surface scan,
-speed test, imaging and partitions; system information, memory and stress tests, crash analysis; battery
-and sleep; display, keyboard, mouse, audio and camera tests; network diagnosis and speed test; Windows
+speed test, imaging and partitions; a one-click PC checkup, system information, memory and stress tests,
+crash analysis; battery and sleep; display, keyboard, mouse, audio and camera tests; network diagnosis and speed test; Windows
 repair; junk files, duplicates and space analysis. The best known one, **File Recovery** (formerly
 RecoveryTool), gets files back from **formatted**, **deleted** or **invisible** disks with their
 **original names and folder structure**.
@@ -418,8 +418,8 @@ Giriş, Ağ, Windows Onarımı, Temizlik ve Gizlilik); her kategorinin içinde k
 yetkisi isteyen araçlar kalkanla işaretlidir ve yetkiyi yalnızca açıldıklarında sorar.
 
 Her kategoride çalışan araçlar var: saatin yanında canlı sıcaklıkla disk sağlığı, yüzey taraması, hız
-testi, imaj alma ve bölümler; sistem bilgisi, bellek ve stres testleri, çökme analizi; pil ve uyku; ekran,
-klavye, fare, ses ve kamera testleri; ağ tanılama ve hız testi; Windows onarımı; gereksiz dosyalar, kopya
+testi, imaj alma ve bölümler; tek tıkla bilgisayar kontrolü, sistem bilgisi, bellek ve stres testleri, çökme
+analizi; pil ve uyku; ekran, klavye, fare, ses ve kamera testleri; ağ tanılama ve hız testi; Windows onarımı; gereksiz dosyalar, kopya
 dosyalar ve alan analizi. En bilineni **Dosya Kurtarma** (eski adıyla RecoveryTool),
 **biçimlendirilmiş**, **silinmiş** veya Windows'ta **görünmeyen** disklerdeki dosyaları **özgün adları ve
 klasör yapısıyla** geri getirir.

@@ -72,6 +72,7 @@ CATEGORIES = [
         Tool("disk.speed", "gauge", view=_tool("speed")),
     ]),
     Category("system", "chip", [
+        Tool("system.checkup", "pulse", view=_tool("checkup")),
         Tool("system.sysinfo", "info", view=_tool("sysinfo")),
         Tool("system.memtest", "memory", admin=True, view=_tool("memtest")),
         Tool("system.crash", "bolt", admin=True, view=_tool("crash")),

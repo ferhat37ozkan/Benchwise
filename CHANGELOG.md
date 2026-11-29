@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Added
+
+- **PC Checkup** (`system.checkup`, `benchwise.checkup`): eleven read-only checks run in parallel - disk
+  health, free space, crashes, devices and drivers, Windows Update, virus protection, battery, startup
+  programs, junk files, internet, pending restart - with one line each, a button to the tool behind it,
+  and an HTML report. Each check reuses that tool's data code; a failing check shows "not checked" and the
+  rest go on. Store app update failures are told apart from Windows updates; a paused antivirus is reported
+  as paused. Tests in `tests/test_checkup.py`.
+
+
 ## 1.7.1
 
 Changed

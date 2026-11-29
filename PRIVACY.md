@@ -27,6 +27,7 @@ here. None of them carries personal data, files, disk contents or a user identif
 |------|-------------|--------------|
 | A few seconds after the window opens (update check) | `api.github.com` | A request for the latest release of this project, with the user agent `Benchwise/<version>`. Turned off under **Settings** ("Check for a new version at start"), or with the environment variable `BENCHWISE_NO_UPDATE_CHECK=1`. |
 | The user chooses to install an update | `github.com` | Download of the release's `Benchwise.exe`. |
+| The user runs PC Checkup | `1.1.1.1`; a DNS lookup of `www.msftconnecttest.com` | One connection that is closed at once, to see whether the internet answers; nothing is sent. Everything else the checkup looks at is read on the computer itself. |
 | The user starts the speed test | `speed.cloudflare.com` | Test data for download and upload measurement. |
 | The user starts a network check | the user's own router; `1.1.1.1` and its IPv6 address; `www.msftconnecttest.com` | Ping and route tests, DNS lookups, the same connection test Windows itself uses, UPnP discovery on the local network, and a check of which management services the user's own router exposes. No other device on the network or on the internet is examined. |
 | The user turns on Passage | `github.com`; `cloudflare-dns.com` | One-time download of zapret (open source, SHA-256 checked). While Passage is on, the network adapters use encrypted DNS at `1.1.1.1`. |
@@ -116,6 +117,7 @@ burada listelenmiştir. Hiçbiri kişisel veri, dosya, disk içeriği ya da kull
 |----------|-----------------|---------------|
 | Pencere açıldıktan birkaç saniye sonra (güncelleme kontrolü) | `api.github.com` | Bu projenin son sürümünü soran bir istek; tanıtıcı olarak yalnızca `Benchwise/<sürüm>`. **Ayarlar** bölümünden ("Açılışta yeni sürüm olup olmadığını kontrol et") ya da `BENCHWISE_NO_UPDATE_CHECK=1` ortam değişkeniyle kapatılır. |
 | Kullanıcı bir güncellemeyi kurmayı seçerse | `github.com` | Sürümdeki `Benchwise.exe` indirilir. |
+| Kullanıcı Bilgisayar Kontrolü'nü çalıştırırsa | `1.1.1.1`; `www.msftconnecttest.com` için bir DNS sorgusu | İnternetin cevap verip vermediğini görmek için hemen kapatılan tek bir bağlantı; hiçbir şey gönderilmez. Kontrolün baktığı diğer her şey bilgisayarın kendisinden okunur. |
 | Kullanıcı hız testini başlatırsa | `speed.cloudflare.com` | İndirme ve yükleme ölçümü için test verisi. |
 | Kullanıcı ağ kontrolünü başlatırsa | kullanıcının kendi modemi; `1.1.1.1` ve IPv6 adresi; `www.msftconnecttest.com` | Ping ve rota testleri, DNS sorguları, Windows'un kendi kullandığı bağlantı testi, yerel ağda UPnP keşfi ve kullanıcının kendi modeminin hangi yönetim hizmetlerini açık tuttuğunun kontrolü. Ağdaki ya da internetteki başka hiçbir cihaz incelenmez. |
 | Kullanıcı Geçit'i açarsa | `github.com`; `cloudflare-dns.com` | zapret bir kez indirilir (açık kaynak, SHA-256 kontrollü). Geçit açıkken ağ bağdaştırıcıları `1.1.1.1` üzerinden şifreli DNS kullanır. |

@@ -385,6 +385,9 @@ i18n.STRINGS.update({
     "tool_speed_d": ("Measure speed and catch fake-capacity USB sticks",
                      "Hızı ölçün ve sahte kapasiteli USB bellekleri yakalayın"),
     # --- tools: system ---
+    "tool_checkup": ("PC Checkup", "Bilgisayar Kontrolü"),
+    "tool_checkup_d": ("Every check at once: disks, crashes, drivers, updates, protection and more",
+                       "Bütün kontroller tek seferde: diskler, çökmeler, sürücüler, güncellemeler, koruma ve fazlası"),
     "tool_sysinfo": ("System Information", "Sistem Bilgisi"),
     "tool_sysinfo_d": ("CPU, board, memory modules, graphics and serial numbers",
                        "İşlemci, anakart, bellek modülleri, ekran kartı ve seri numaraları"),
