@@ -61,6 +61,39 @@ def test_copy_writes_vhd():
     os.remove(path)
 
 
+def test_sparse_copy_is_identical():
+    """A sparse image reads back byte for byte like a full one; on NTFS the zero blocks take no space."""
+    import ctypes
+    import hashlib
+    import tempfile
+
+    class Src:
+        size, bad_bytes = 16 << 20, 0
+
+        def read_raw(self, off, n):          # MiB 0-9 and 15 are zeros, MiB 10-14 hold data
+            assert off % (1 << 20) == 0 and n % (1 << 20) == 0
+            return b"".join(bytes([m * 7 + 1]) * (1 << 20) if 10 <= m < 15 else bytes(1 << 20)
+                            for m in range(off >> 20, (off + n) >> 20))
+
+    folder = tempfile.mkdtemp(prefix="bw-img-")
+    full, thin = os.path.join(folder, "full.vhd"), os.path.join(folder, "thin.vhd")
+    _, sha1, _ = image.copy(Src(), full, {"stop": False}, lambda *a: None)
+    job = {"stop": False}
+    _, sha2, _ = image.copy(Src(), thin, job, lambda *a: None, sparse=True)
+    assert sha1 == sha2
+    with open(full, "rb") as a, open(thin, "rb") as b:
+        da, db = a.read(), b.read()
+    assert da[:-512] == db[:-512] and len(da) == len(db) == image.image_size(16 << 20, False)
+    if job["sparse"]:                        # NTFS temp folder: 11 MiB of zeros not stored
+        assert job["saved"] == 11 << 20
+        high = ctypes.c_ulong()
+        on_disk = ctypes.windll.kernel32.GetCompressedFileSizeW(thin, ctypes.byref(high)) + (high.value << 32)
+        assert on_disk < 8 << 20, on_disk
+    assert hashlib.sha256(da[:-512]).hexdigest() == sha1
+    os.remove(full)
+    os.remove(thin)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

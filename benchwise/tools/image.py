@@ -5,6 +5,8 @@ sector into a .vhd file.  A fixed VHD is the raw disk followed by a 512-byte foo
 is still a plain raw image for File Recovery and other tools, and Windows can attach it as a disk.
 A single partition gets a 1 MiB partition table in front of it, so it mounts like a disk too.
 The source is only read; sectors that cannot be read are written as zeros and counted.
+Optionally (off by default) the file is made sparse: blocks that are all zeros are not stored on the
+target disk, yet read back as zeros, so the image stays byte-for-byte the same raw image.
 
 Restore: chosen images (.vhd, .vhdx, .iso) are attached and their volume gets the drive letter
 picked for it, so it shows in This PC as that drive.  Only free letters can be picked; several
@@ -59,6 +61,14 @@ texts({
               "Back up its partitions one by one to mount them.",
               "Bu disk 4 KB sektör kullanıyor: yedek eksiksiz olur ama Windows onu sürücü olarak bağlamayabilir. "
               "Bağlamak için bölümlerini tek tek yedekleyin."),
+    "im_sparse": ("Empty (all-zero) areas take no space on the target disk. The image stays complete; "
+                  "works when saving to an NTFS drive.",
+                  "Tamamen boş (sıfır) alanlar hedef diskte yer kaplamasın. İmaj yine eksiksiz olur; "
+                  "NTFS sürücüye kaydederken çalışır."),
+    "im_sparse_saved": ("{saved} of empty areas take no space on the disk.",
+                        "{saved} boş alan diskte yer kaplamıyor."),
+    "im_sparse_no": ("The save location does not support this (not NTFS), so the image was written at full size.",
+                     "Kayıt yeri bunu desteklemiyor (NTFS değil); imaj tam boyutta yazıldı."),
     "im_create": ("Create image", "İmaj al"),
     "im_stop": ("Stop", "Durdur"),
     "im_exists": ("A file with this name is already there: {name}", "Bu adla bir dosya zaten var: {name}"),
@@ -105,6 +115,9 @@ CHUNK = 4 << 20
 PREFIX = 1 << 20                    # partition table + alignment in front of a single-partition image
 VHD_MAX = 2040 << 30                # the VHD format's limit
 MOUNTABLE = (".vhd", ".vhdx", ".iso")
+ZERO_BLOCK = 64 << 10               # NTFS frees sparse ranges in 64 KiB units
+ZEROS = bytes(ZERO_BLOCK)
+FSCTL_SET_SPARSE = 0x000900C4
 
 
 # -- image format -----------------------------------------------------------------------------------
@@ -188,17 +201,56 @@ def safe_name(text):
     return re.sub(r"[^\w.-]+", "-", text or "disk").strip("-.")[:60] or "disk"
 
 
-def copy(src, path, job, progress, prefix=b""):
-    """Copy ``src`` into the VHD ``path``; returns (state, sha256 of the disk data, bytes done)."""
+def make_sparse(f):
+    """Mark the open file sparse; False where the file system cannot (FAT32, exFAT, some network shares)."""
+    if os.name != "nt":
+        return False
+    import ctypes
+    import msvcrt
+    from ctypes import wintypes
+    f.flush()
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.DeviceIoControl.argtypes = [wintypes.HANDLE, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD,
+                                    ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(wintypes.DWORD), ctypes.c_void_p]
+    k32.DeviceIoControl.restype = wintypes.BOOL
+    ret = wintypes.DWORD()
+    return bool(k32.DeviceIoControl(msvcrt.get_osfhandle(f.fileno()), FSCTL_SET_SPARSE, None, 0, None, 0,
+                                    ctypes.byref(ret), None))
+
+
+def write_sparse(out, data):
+    """Write ``data``, skipping over (not writing) 64 KiB blocks of zeros; returns the bytes skipped."""
+    view, skipped, i = memoryview(data), 0, 0
+    while i < len(view):
+        block = view[i:i + ZERO_BLOCK]
+        if len(block) == ZERO_BLOCK and block == ZEROS:
+            out.seek(ZERO_BLOCK, os.SEEK_CUR)
+            skipped += ZERO_BLOCK
+        else:
+            out.write(block)
+        i += ZERO_BLOCK
+    return skipped
+
+
+def copy(src, path, job, progress, prefix=b"", sparse=False):
+    """Copy ``src`` into the VHD ``path``; returns (state, sha256 of the disk data, bytes done).
+
+    With ``sparse`` the file is made sparse where the target allows it: job["sparse"] tells whether it
+    was, job["saved"] how many bytes of zeros were left unstored."""
     h = hashlib.sha256()
     pos, t0, last = 0, time.time(), 0.0
+    job["saved"] = 0
     with open(long_path(path), "wb") as out:
         out.write(prefix)
+        job["sparse"] = sparse = bool(sparse and make_sparse(out))
         while pos < src.size:
             if job["stop"]:
                 return "stopped", None, pos
             data = src.read_raw(pos, min(CHUNK, src.size - pos))
-            out.write(data)
+            if sparse:
+                job["saved"] += write_sparse(out, data)
+            else:
+                out.write(data)
             h.update(data)
             pos += len(data)
             now = time.time()
@@ -349,6 +401,10 @@ class View(ToolView):
         ctk.CTkEntry(name_row, textvariable=self.name_var, fg_color=ui.BG, border_color=ui.BORDER,
                      text_color=ui.TEXT).pack(side="left", fill="x", expand=True)
         ctk.CTkLabel(name_row, text=".vhd", font=("Segoe UI", 12), text_color=ui.MUTED).pack(side="left", padx=(6, 0))
+        self.sparse_var = ctk.BooleanVar(value=False)
+        ctk.CTkCheckBox(c, text=t("im_sparse"), variable=self.sparse_var, font=("Segoe UI", 12), text_color=ui.TEXT,
+                        checkbox_width=18, checkbox_height=18, border_width=2, fg_color=ui.ACCENT,
+                        border_color=ui.MUTED).pack(anchor="w", padx=18, pady=(2, 4))
         self.space = ctk.CTkLabel(c, text=" ", font=("Segoe UI Semibold", 12), text_color=ui.MUTED, anchor="w",
                                   justify="left", wraplength=760)
         self.space.pack(fill="x", padx=18, pady=(2, 6))
@@ -462,6 +518,7 @@ class View(ToolView):
         prefix = mbr_prefix(size, part.get("filesystem")) if part is not None else b""
         self.job = {"stop": False}
         job = self.job
+        sparse = bool(self.sparse_var.get())
         self.go_btn.configure(state="disabled")
         self.stop_btn.configure(state="normal")
         self.bar.set(0)
@@ -469,9 +526,9 @@ class View(ToolView):
 
         def work():
             try:
-                state, sha, done = copy(src, path, job, lambda *a: self.post(self.progress, *a), prefix)
+                state, sha, done = copy(src, path, job, lambda *a: self.post(self.progress, *a), prefix, sparse)
             except SourceLost:
-                return "lost", None, 0, src.bad_bytes, path
+                return "lost", None, 0, src.bad_bytes, path, sparse, False, 0
             finally:
                 src.close()
             if state == "stopped":
@@ -485,7 +542,10 @@ class View(ToolView):
                             "size: %d bytes\nunreadable: %d bytes (written as zeros)\nsha256 of the disk data: %s\n"
                             "created: %s\n" % (", after a 1 MiB partition table" if prefix else "", label.strip(), done,
                                                src.bad_bytes, sha, time.strftime("%Y-%m-%d %H:%M:%S")))
-            return state, sha, done, src.bad_bytes, path
+                    if job.get("sparse"):
+                        f.write("sparse file: %d bytes of zeros are not stored on disk (they read back as zeros)\n"
+                                % job["saved"])
+            return state, sha, done, src.bad_bytes, path, sparse, job.get("sparse"), job.get("saved", 0)
         self.run(work, self.finished)
 
     def progress(self, pos, size, elapsed, bad):
@@ -505,7 +565,7 @@ class View(ToolView):
         if isinstance(res, Exception):
             self.result.configure(text=str(res), text_color=ui.BAD)
             return
-        state, sha, done, bad, path = res
+        state, sha, done, bad, path, wanted, sparse, saved = res
         if state == "stopped":
             self.bar.set(0)
             self.result.configure(text=t("im_stopped"), text_color=ui.MUTED)
@@ -514,6 +574,8 @@ class View(ToolView):
         else:
             self.bar.set(1)
             text = t("im_done", path=path, sha=sha) + ("\n" + t("im_done_bad", bad=human(bad)) if bad else "")
+            if wanted:
+                text += "\n" + (t("im_sparse_saved", saved=human(saved)) if sparse else t("im_sparse_no"))
             self.result.configure(text=text, text_color=ui.WARN if bad else ui.GOOD)
             self.add_image(path, refresh=False)
 
