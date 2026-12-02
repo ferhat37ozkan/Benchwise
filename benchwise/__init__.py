@@ -8,7 +8,7 @@ Only constants here, so that every package can import the identity without pulli
 
 import os as _os
 
-__version__ = "1.8.0"
+__version__ = "1.9.0"
 NAME = "Benchwise"
 DOMAIN = "idlepose.com"
 APP_NAME = NAME                           # window title, message boxes, reports, command-line help

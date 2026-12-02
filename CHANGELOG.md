@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.9.0
+
+Added
+
+- **Second-hand Check** (`system.buycheck`, `benchwise.buycheck`): for buying or selling a used computer.
+  What the computer is (model, serial, CPU, memory slots, graphics, disks, Windows and its install date);
+  automatic read-only checks (disk health with power-on hours, battery wear with charge cycles, crashes,
+  devices, Windows activation); nine hands-on tests marked Works / Problem / Not tested with a note, most
+  with a button that opens the matching test in its own window; one HTML report. Said plainly in the tool
+  and the report: a quick checklist, not an in-depth scan, nothing tested under load. Virtual display
+  adapters are left out of the graphics line. Tests in `tests/test_buycheck.py`.
+- **Image & Clone: sparse images** (off by default). All-zero 64 KiB blocks are skipped in a sparse file on
+  NTFS, so they take no room; the image reads back byte for byte the same (same SHA-256). On FAT32/exFAT the
+  image is written at full size and the tool says why. Tests in `tests/test_image.py`.
+
+Changed
+
+- Keyboard Test also lights keys when opened in a window of its own.
+
+
 ## 1.8.0
 
 Added
