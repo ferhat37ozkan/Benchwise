@@ -108,6 +108,8 @@ class View(ToolView):
     def active(self):
         """Only while this tool is the page on screen (tool views stay alive behind other pages)."""
         top = self.winfo_toplevel()
+        if not hasattr(top, "views"):               # opened in a window of its own (Second-hand Check)
+            return True
         page = getattr(top, "page", None)
         return bool(page) and page[0] == "tool" and getattr(top, "views", {}).get(page[2].id) is self
 
